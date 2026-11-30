@@ -37,6 +37,7 @@ targets:
       path: iFITHealth/Info.plist
       properties:
         CFBundleDisplayName: iFIT Health
+        ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.healthcare-fitness
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
@@ -69,6 +70,7 @@ targets:
       path: iFITHealthWatch/Info.plist
       properties:
         CFBundleDisplayName: iFIT Health
+        ITSAppUsesNonExemptEncryption: false
         WKApplication: true
         WKCompanionAppBundleIdentifier: com.bismanautomations.ifithealth
         WKBackgroundModes: [workout-processing]
