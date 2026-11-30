@@ -1,77 +1,45 @@
 import Foundation
 
-/// One write to the iFIT command characteristic.
-public struct Frame: Sendable, Equatable {
-    public let data: Data
-    /// Wait (briefly) for a notification after writing this frame.
-    public let waitForResponse: Bool
+/// What a broadcast line reports. Raw values match ifit-console (Python).
+public enum ReadingKind: String, Sendable, Codable, CaseIterable {
+    case speed          // km/h
+    case incline        // %
+    case watts          // W
+    case cadence        // rpm
+    case resistance     // level
+    case heartRate = "heart_rate" // bpm
+}
 
-    public init(data: Data, waitForResponse: Bool = false) {
-        self.data = data
-        self.waitForResponse = waitForResponse
-    }
+/// One value from one broadcast line.
+public struct Reading: Sendable, Equatable {
+    public let kind: ReadingKind
+    public let value: Double
 
-    public init(hex: String, waitForResponse: Bool = false) {
-        self.init(data: Data(hexString: hex), waitForResponse: waitForResponse)
+    public init(kind: ReadingKind, value: Double) {
+        self.kind = kind
+        self.value = value
     }
 }
 
-/// Handshake and keep-alive frames for one treadmill model.
-public struct TreadmillProfile: Sendable, Identifiable, Hashable {
-    /// Same key as ifit-ble in Python and the Home Assistant integration.
-    public let key: String
-    public let name: String
-    public let initFrames: [Frame]
-    public let poll: [[Frame]]
+/// Latest known value of everything a console has reported.
+public struct ConsoleState: Sendable, Equatable {
+    public var speedKph: Double?
+    public var inclinePercent: Double?
+    public var watts: Double?
+    public var cadenceRPM: Double?
+    public var resistance: Double?
+    public var heartRateBPM: Double?
 
-    public var id: String { key }
+    public init() {}
 
-    public init(key: String, name: String, initFrames: [Frame], poll: [[Frame]]) {
-        self.key = key
-        self.name = name
-        self.initFrames = initFrames
-        self.poll = poll
-    }
-
-    public static func == (lhs: Self, rhs: Self) -> Bool { lhs.key == rhs.key }
-    public func hash(into hasher: inout Hasher) { hasher.combine(key) }
-
-    private static let byKey: [String: TreadmillProfile] = Dictionary(
-        uniqueKeysWithValues: all.map { ($0.key, $0) }
-    )
-
-    /// The profile for a model key, e.g. the `model` Home Assistant reports.
-    public static func named(_ key: String) -> TreadmillProfile? { byKey[key] }
-
-    /// The fallback for models that are not listed.
-    public static var fallback: TreadmillProfile { byKey["default"]! }
-}
-
-/// Latest telemetry from the treadmill.
-public struct TreadmillState: Sendable, Equatable {
-    public let speedKph: Double
-    /// Nil on models that don't report incline.
-    public let inclinePercent: Double?
-
-    public init(speedKph: Double, inclinePercent: Double?) {
-        self.speedKph = speedKph
-        self.inclinePercent = inclinePercent
-    }
-}
-
-extension Data {
-    /// Bytes from a hex string such as "fe020802". Invalid pairs are skipped.
-    public init(hexString: String) {
-        var bytes: [UInt8] = []
-        bytes.reserveCapacity(hexString.count / 2)
-        var index = hexString.startIndex
-        while index < hexString.endIndex {
-            let next = hexString.index(index, offsetBy: 2, limitedBy: hexString.endIndex) ?? hexString.endIndex
-            if let byte = UInt8(hexString[index..<next], radix: 16) {
-                bytes.append(byte)
-            }
-            index = next
+    public mutating func apply(_ reading: Reading) {
+        switch reading.kind {
+        case .speed: speedKph = reading.value
+        case .incline: inclinePercent = reading.value
+        case .watts: watts = reading.value
+        case .cadence: cadenceRPM = reading.value
+        case .resistance: resistance = reading.value
+        case .heartRate: heartRateBPM = reading.value
         }
-        self.init(bytes)
     }
 }

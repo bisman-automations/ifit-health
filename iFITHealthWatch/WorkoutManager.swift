@@ -3,8 +3,8 @@ import HealthKit
 
 /// Runs the treadmill workout on the watch.
 ///
-/// The iPhone starts it (HKHealthStore.startWatchApp) and holds the
-/// treadmill's Bluetooth connection. The watch measures heart rate and
+/// The iPhone starts it (HKHealthStore.startWatchApp) and follows the
+/// treadmill's speed (from Home Assistant or the console's Wi-Fi broadcasts). The watch measures heart rate and
 /// calories; distance comes from the treadmill via the phone, so the
 /// watch's own distance estimate is switched off.
 @MainActor

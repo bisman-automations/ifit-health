@@ -1,4 +1,3 @@
-import IFitKit
 import SwiftUI
 
 /// Start, follow and end a live workout.
@@ -54,11 +53,12 @@ struct LiveView: View {
     }
 
     private var hint: String {
-        var lines = ["Switch the treadmill on first."]
-        if settings.isHomeAssistantConfigured {
-            lines.append("Home Assistant lets go of the treadmill during the workout and takes it back after.")
-        } else {
-            lines.append("Close the iFIT app; only one app can connect to the treadmill.")
+        var lines = ["Switch the treadmill on first, with QZ Companion running on its console."]
+        switch settings.liveSource {
+        case .homeAssistant:
+            lines.append("Speed and incline come from Home Assistant.")
+        case .wifi:
+            lines.append("Speed and incline come straight from the treadmill over Wi-Fi.")
         }
         if settings.useWatch {
             lines.append("With your Apple Watch, the workout runs on the watch for heart rate and calories.")
@@ -91,8 +91,8 @@ struct LiveView: View {
                     metric("Active", live.activeEnergyKcal.map { "\(Int($0)) kcal" } ?? "–")
                 }
             }
-            if case let .failed(error) = live.treadmill.status {
-                Label(error.localizedDescription, systemImage: "antenna.radiowaves.left.and.right.slash")
+            if let problem = live.feedProblem {
+                Label(problem, systemImage: "antenna.radiowaves.left.and.right.slash")
                     .font(.footnote)
                     .foregroundStyle(.orange)
             }

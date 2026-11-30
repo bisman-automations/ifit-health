@@ -33,6 +33,10 @@ targets:
       properties:
         com.apple.developer.healthkit: true
         com.apple.developer.healthkit.access: []
+        # Receiving the console's UDP broadcasts ("Treadmill Wi-Fi" live data)
+        # needs com.apple.developer.networking.multicast: true here. Add it
+        # only once Apple has granted the entitlement to the App ID, or
+        # signing fails: https://developer.apple.com/contact/request/networking-multicast
     info:
       path: iFITHealth/Info.plist
       properties:
@@ -43,11 +47,10 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSHealthShareUsageDescription: Treadmill Healthlink reads your weight to estimate calories, and your workouts so it doesn't save a treadmill workout twice.
         NSHealthUpdateUsageDescription: Treadmill Healthlink saves your treadmill workouts, with distance, speed and calories, to Apple Health.
-        NSBluetoothAlwaysUsageDescription: Treadmill Healthlink connects to your treadmill over Bluetooth to record live workouts.
-        NSLocalNetworkUsageDescription: Treadmill Healthlink connects to your Home Assistant on your home network.
+        NSLocalNetworkUsageDescription: Treadmill Healthlink connects to your Home Assistant, and listens for your treadmill's console, on your home network.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
-        UIBackgroundModes: [bluetooth-central, fetch]
+        UIBackgroundModes: [fetch]
         BGTaskSchedulerPermittedIdentifiers: [com.bismanautomations.ifithealth.import]
     settings:
       base:

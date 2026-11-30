@@ -2,12 +2,19 @@ import Foundation
 
 /// A treadmill as the iFIT Treadmill integration reports it.
 struct HATreadmill: Decodable, Identifiable {
+    /// The integration's entities, for live workouts.
+    struct Entities: Decodable {
+        let speed: String?
+        let incline: String?
+        let heartRate: String?
+        let distance: String?
+        let receiving: String?
+    }
+
     let entryId: String
     let name: String
-    let model: String
-    let connected: Bool
-    let holdConnection: Bool
-    let holdConnectionEntityId: String?
+    let receiving: Bool
+    let entities: Entities
     let sessions: [HASession]
 
     var id: String { entryId }
@@ -38,7 +45,7 @@ enum HomeAssistantError: LocalizedError {
         switch self {
         case .notConfigured: "Add your Home Assistant address and token in Settings."
         case .unauthorized: "Home Assistant rejected the token. Create a new long-lived access token."
-        case .integrationMissing: "The iFIT Treadmill integration isn't set up in Home Assistant (version 0.1.0 or newer)."
+        case .integrationMissing: "The iFIT Treadmill integration isn't set up in Home Assistant (version 1.0.0 or newer)."
         case let .http(code): "Home Assistant answered with HTTP \(code)."
         case .unreachable: "Can't reach Home Assistant."
         }
@@ -83,12 +90,82 @@ struct HomeAssistantClient {
         return try decoder.decode(Response.self, from: data).serviceResponse.treadmills
     }
 
-    /// Turn Home Assistant's Hold connection switch on or off.
-    func setHoldConnection(entityId: String, on: Bool) async throws {
-        _ = try await post(
-            "api/services/switch/\(on ? "turn_on" : "turn_off")",
-            body: ["entity_id": entityId]
-        )
+    /// Follow entity states over Home Assistant's WebSocket API
+    /// (`subscribe_entities`). Yields (entity ID, state) on every change.
+    func states(of entityIds: [String]) -> AsyncThrowingStream<(String, String), Error> {
+        AsyncThrowingStream { continuation in
+            let task = Task {
+                do {
+                    try await streamStates(entityIds, into: continuation)
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
+    }
+
+    private func streamStates(
+        _ entityIds: [String],
+        into continuation: AsyncThrowingStream<(String, String), Error>.Continuation
+    ) async throws {
+        guard var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else {
+            throw HomeAssistantError.notConfigured
+        }
+        components.scheme = components.scheme == "https" ? "wss" : "ws"
+        components.path = components.path.trimmingCharacters(in: CharacterSet(charactersIn: "/")).isEmpty
+            ? "/api/websocket"
+            : "/" + components.path.trimmingCharacters(in: CharacterSet(charactersIn: "/")) + "/api/websocket"
+        guard let url = components.url else { throw HomeAssistantError.notConfigured }
+
+        let socket = URLSession.shared.webSocketTask(with: url)
+        socket.resume()
+        defer { socket.cancel(with: .goingAway, reason: nil) }
+
+        func receive() async throws -> [String: Any] {
+            let message: URLSessionWebSocketTask.Message
+            do {
+                message = try await socket.receive()
+            } catch {
+                throw HomeAssistantError.unreachable
+            }
+            let data: Data = switch message {
+            case let .string(text): Data(text.utf8)
+            case let .data(data): data
+            @unknown default: Data()
+            }
+            return (try? JSONSerialization.jsonObject(with: data)) as? [String: Any] ?? [:]
+        }
+        func send(_ object: [String: Any]) async throws {
+            let data = try JSONSerialization.data(withJSONObject: object)
+            try await socket.send(.string(String(decoding: data, as: UTF8.self)))
+        }
+
+        _ = try await receive() // auth_required
+        try await send(["type": "auth", "access_token": token])
+        guard (try await receive())["type"] as? String == "auth_ok" else {
+            throw HomeAssistantError.unauthorized
+        }
+        try await send(["id": 1, "type": "subscribe_entities", "entity_ids": entityIds])
+
+        while !Task.isCancelled {
+            let message = try await receive()
+            guard message["type"] as? String == "event",
+                  let event = message["event"] as? [String: Any]
+            else { continue }
+            // "a": full states added; "c": changes ("+" holds new values).
+            for (entityId, value) in event["a"] as? [String: Any] ?? [:] {
+                if let state = (value as? [String: Any])?["s"] as? String {
+                    continuation.yield((entityId, state))
+                }
+            }
+            for (entityId, value) in event["c"] as? [String: Any] ?? [:] {
+                if let state = ((value as? [String: Any])?["+"] as? [String: Any])?["s"] as? String {
+                    continuation.yield((entityId, state))
+                }
+            }
+        }
     }
 
     private func post(_ path: String, body: [String: Any]) async throws -> Data {

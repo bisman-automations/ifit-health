@@ -1,15 +1,32 @@
-import Combine
 import Foundation
 import HealthKit
 import IFitKit
 
+/// Where live workouts get the treadmill's speed and incline.
+enum LiveSource: String, CaseIterable, Identifiable {
+    /// The iFIT Treadmill integration's entities, over Home Assistant's WebSocket API.
+    case homeAssistant
+    /// QZ Companion's broadcasts, received by the iPhone itself.
+    case wifi
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .homeAssistant: "Home Assistant"
+        case .wifi: "Treadmill Wi-Fi"
+        }
+    }
+}
+
 /// Runs a live treadmill workout from the iPhone.
 ///
-/// The iPhone holds the Bluetooth connection to the treadmill (Home
-/// Assistant lets go of it for the duration). With an Apple Watch, the
-/// workout runs on the watch, mirrored to the phone: the watch measures
-/// heart rate and calories and the phone sends it the treadmill's distance.
-/// Without one, the phone records the workout itself and estimates calories.
+/// Speed and incline come from Home Assistant or straight from the console's
+/// broadcasts; distance is worked out here from the speed, every second.
+/// With an Apple Watch, the workout runs on the watch, mirrored to the
+/// phone: the watch measures heart rate and calories and the phone sends it
+/// the treadmill's distance. Without one, the phone records the workout
+/// itself and estimates calories.
 @MainActor
 final class LiveWorkoutController: NSObject, ObservableObject {
     static let shared = LiveWorkoutController()
@@ -32,23 +49,25 @@ final class LiveWorkoutController: NSObject, ObservableObject {
     @Published private(set) var heartRate: Double?
     @Published private(set) var activeEnergyKcal: Double?
     @Published private(set) var onWatch = false
-
-    let treadmill = TreadmillClient()
+    /// Set when the treadmill's data stops arriving mid-workout.
+    @Published private(set) var feedProblem: String?
 
     private let health = HealthStore.shared
     private let settings = AppSettings.shared
 
     private var kind: WorkoutKind = .walk
-    private var releasedHoldEntity: String?
-    private var haClient: HomeAssistantClient?
+    private var feedTask: Task<Void, Never>?
+    private var tickTask: Task<Void, Never>?
+    private var listener: ConsoleListener?
+    private var consoleHost: String?
+    private var lastReading: Date?
+    private var lastTick: Date?
+    private var firstReading: CheckedContinuation<Void, Error>?
 
     // Watch
     private var mirrored: HKWorkoutSession?
     private var mirroredWaiter: CheckedContinuation<HKWorkoutSession, Error>?
     private var endedWaiter: CheckedContinuation<Void, Never>?
-    private var lastSent = Date.distantPast
-
-    private var treadmillChanges: AnyCancellable?
 
     // iPhone only
     private var builder: HKWorkoutBuilder?
@@ -56,15 +75,6 @@ final class LiveWorkoutController: NSObject, ObservableObject {
     private var intervalStart = Date()
     private var intervalStartKm = 0.0
     private var maxSpeedKph = 0.0
-    private var lastDistanceKm = 0.0
-
-    private override init() {
-        super.init()
-        // Redraw when the treadmill connection changes (e.g. it drops).
-        treadmillChanges = treadmill.objectWillChange.sink { [weak self] _ in
-            self?.objectWillChange.send()
-        }
-    }
 
     var isActive: Bool {
         switch phase {
@@ -90,13 +100,9 @@ final class LiveWorkoutController: NSObject, ObservableObject {
         resetMetrics()
         do {
             try await health.requestAuthorization()
-            let profile = try await takeOverFromHomeAssistant()
-
-            phase = .preparing("Connecting to the treadmill…")
-            treadmill.onTelemetry = { [weak self] state, km in
-                self?.handle(state, distanceKm: km)
-            }
-            try await treadmill.connect(profile: profile)
+            phase = .preparing("Waiting for the treadmill…")
+            try startFeed(settings.liveSource)
+            try await waitForFirstReading()
 
             if settings.useWatch, await startOnWatch() {
                 onWatch = true
@@ -104,38 +110,104 @@ final class LiveWorkoutController: NSObject, ObservableObject {
                 try await startOnPhone()
             }
             startDate = Date()
+            lastTick = startDate
             phase = .running
+            startTicking()
         } catch {
-            treadmill.disconnect()
-            await giveBackToHomeAssistant()
+            stopFeed()
             phase = .failed(error.localizedDescription)
         }
     }
 
-    /// Release Home Assistant's connection; returns the model to use.
-    private func takeOverFromHomeAssistant() async throws -> TreadmillProfile {
-        var model = settings.modelOverride
-        if settings.isHomeAssistantConfigured {
-            phase = .preparing("Asking Home Assistant to let go of the treadmill…")
+    private func startFeed(_ source: LiveSource) throws {
+        switch source {
+        case .homeAssistant:
             let client = try HomeAssistantClient.fromSettings(settings)
-            haClient = client
-            if let treadmill = try await client.treadmills(includeSamples: false).first {
-                model = model ?? treadmill.model
-                if treadmill.holdConnection, let entity = treadmill.holdConnectionEntityId {
-                    try await client.setHoldConnection(entityId: entity, on: false)
-                    releasedHoldEntity = entity
-                    // Give the treadmill a moment to start advertising again.
-                    try await Task.sleep(for: .seconds(2))
+            feedTask = Task { [weak self] in
+                await self?.followHomeAssistant(client)
+            }
+        case .wifi:
+            let listener = ConsoleListener { host, readings in
+                Task { @MainActor in
+                    LiveWorkoutController.shared.received(readings, from: host)
                 }
             }
+            try listener.start()
+            self.listener = listener
         }
-        return model.flatMap(TreadmillProfile.named) ?? .fallback
     }
 
-    private func giveBackToHomeAssistant() async {
-        guard let entity = releasedHoldEntity, let client = haClient else { return }
-        releasedHoldEntity = nil
-        try? await client.setHoldConnection(entityId: entity, on: true)
+    private func followHomeAssistant(_ client: HomeAssistantClient) async {
+        do {
+            guard let treadmill = try await client.treadmills(includeSamples: false).first else {
+                fail(waiting: LiveError.noTreadmillInHomeAssistant)
+                return
+            }
+            let entities = treadmill.entities
+            var kinds: [String: ReadingKind] = [:]
+            if let id = entities.speed { kinds[id] = .speed }
+            if let id = entities.incline { kinds[id] = .incline }
+            if let id = entities.heartRate { kinds[id] = .heartRate }
+            for try await (entityId, state) in client.states(of: Array(kinds.keys)) {
+                guard let kind = kinds[entityId], let value = Double(state) else { continue }
+                received([Reading(kind: kind, value: value)], from: "home-assistant")
+            }
+        } catch {
+            fail(waiting: error)
+        }
+    }
+
+    private func received(_ readings: [Reading], from host: String) {
+        // Several consoles on one network: follow the first one heard.
+        if consoleHost == nil { consoleHost = host }
+        guard host == consoleHost else { return }
+        for reading in readings {
+            switch reading.kind {
+            case .speed: speedKph = reading.value
+            case .incline: inclinePercent = reading.value
+            case .heartRate where !onWatch: heartRate = reading.value
+            default: break
+            }
+        }
+        lastReading = Date()
+        feedProblem = nil
+        if let waiter = firstReading, readings.contains(where: { $0.kind == .speed }) {
+            firstReading = nil
+            waiter.resume()
+        }
+    }
+
+    private func waitForFirstReading() async throws {
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
+            firstReading = continuation
+            Task { @MainActor [weak self] in
+                try? await Task.sleep(for: .seconds(20))
+                guard let self, let waiter = self.firstReading else { return }
+                self.firstReading = nil
+                waiter.resume(throwing: self.settings.liveSource == .wifi
+                    ? LiveError.noBroadcasts
+                    : LiveError.homeAssistantNotReceiving)
+            }
+        }
+    }
+
+    private func fail(waiting error: Error) {
+        if let waiter = firstReading {
+            firstReading = nil
+            waiter.resume(throwing: error)
+        } else if phase == .running {
+            feedProblem = error.localizedDescription
+        }
+    }
+
+    private func stopFeed() {
+        feedTask?.cancel()
+        feedTask = nil
+        tickTask?.cancel()
+        tickTask = nil
+        listener?.stop()
+        listener = nil
+        consoleHost = nil
     }
 
     private func startOnWatch() async -> Bool {
@@ -182,34 +254,43 @@ final class LiveWorkoutController: NSObject, ObservableObject {
         intervalStartKm = 0
     }
 
-    // MARK: - Telemetry
+    // MARK: - Every second
 
-    private func handle(_ state: TreadmillState, distanceKm km: Double) {
+    private func startTicking() {
+        tickTask = Task { [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .seconds(1))
+                self?.tick()
+            }
+        }
+    }
+
+    private func tick() {
         guard phase == .running else { return }
-        let step = max(km - lastDistanceKm, 0)
-        if let incline = state.inclinePercent, incline > 0 {
+        let now = Date()
+        if let lastReading, now.timeIntervalSince(lastReading) > 30 {
+            feedProblem = "No data from the treadmill for 30 seconds."
+            speedKph = 0
+        }
+        let step = speedKph * now.timeIntervalSince(lastTick ?? now) / 3600
+        lastTick = now
+        if let incline = inclinePercent, incline > 0 {
             elevationGainM += step * 1000 * incline / 100
         }
-        lastDistanceKm = km
-        speedKph = state.speedKph
-        inclinePercent = state.inclinePercent
-        distanceKm = km
-        maxSpeedKph = max(maxSpeedKph, state.speedKph)
+        distanceKm += step
+        maxSpeedKph = max(maxSpeedKph, speedKph)
 
         if let mirrored {
-            // About once a second is plenty for the watch.
-            guard Date().timeIntervalSince(lastSent) >= 1 else { return }
-            lastSent = Date()
             let message = LiveMessage.telemetry(
-                speedKph: state.speedKph,
-                inclinePercent: state.inclinePercent,
-                distanceKm: km
+                speedKph: speedKph,
+                inclinePercent: inclinePercent,
+                distanceKm: distanceKm
             )
             Task {
                 try? await mirrored.sendToRemoteWorkoutSession(data: message.encoded())
             }
-        } else if Date().timeIntervalSince(intervalStart) >= 10 {
-            flushInterval(until: Date())
+        } else if now.timeIntervalSince(intervalStart) >= 10 {
+            flushInterval(until: now)
         }
     }
 
@@ -241,13 +322,15 @@ final class LiveWorkoutController: NSObject, ObservableObject {
     func end() async {
         guard phase == .running || phase == .ending else { return }
         phase = .ending
+        tickTask?.cancel()
+        tickTask = nil
         if let mirrored {
             try? await mirrored.sendToRemoteWorkoutSession(data: LiveMessage.end.encoded())
             await waitForWatchToSave()
         } else {
             await finishOnPhone()
         }
-        await finishUp(message: onWatch ? "Saved to Apple Health from your Apple Watch." : "Saved to Apple Health.")
+        finishUp(message: onWatch ? "Saved to Apple Health from your Apple Watch." : "Saved to Apple Health.")
     }
 
     private func waitForWatchToSave() async {
@@ -287,9 +370,8 @@ final class LiveWorkoutController: NSObject, ObservableObject {
         self.builder = nil
     }
 
-    private func finishUp(message: String) async {
-        treadmill.disconnect()
-        await giveBackToHomeAssistant()
+    private func finishUp(message: String) {
+        stopFeed()
         mirrored = nil
         builder = nil
         if case .failed = phase { return }
@@ -302,7 +384,7 @@ final class LiveWorkoutController: NSObject, ObservableObject {
             endedWaiter = nil
             waiter.resume()
         } else if phase == .running {
-            Task { await finishUp(message: "Saved to Apple Health from your Apple Watch.") }
+            finishUp(message: "Saved to Apple Health from your Apple Watch.")
         }
     }
 
@@ -315,14 +397,33 @@ final class LiveWorkoutController: NSObject, ObservableObject {
         speedKph = 0
         inclinePercent = nil
         distanceKm = 0
-        lastDistanceKm = 0
         elevationGainM = 0
         maxSpeedKph = 0
         heartRate = nil
         activeEnergyKcal = nil
         onWatch = false
+        feedProblem = nil
+        lastReading = nil
+        lastTick = nil
         mirrored = nil
         builder = nil
+    }
+}
+
+enum LiveError: LocalizedError {
+    case noBroadcasts
+    case homeAssistantNotReceiving
+    case noTreadmillInHomeAssistant
+
+    var errorDescription: String? {
+        switch self {
+        case .noBroadcasts:
+            "Nothing heard from the treadmill. Check it's on, QZ Companion is running, the iPhone is on the same Wi-Fi, and Local Network access is allowed for this app. Receiving broadcasts also needs Apple's multicast entitlement in this build; without it, use Home Assistant as the live data source."
+        case .homeAssistantNotReceiving:
+            "Home Assistant isn't receiving data from the treadmill. Check it's on and QZ Companion is running."
+        case .noTreadmillInHomeAssistant:
+            "No treadmill is set up in the iFIT Treadmill integration."
+        }
     }
 }
 

@@ -1,4 +1,3 @@
-import IFitKit
 import SwiftUI
 
 struct SettingsView: View {
@@ -32,16 +31,15 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    Picker("Model", selection: $settings.modelOverride) {
-                        Text("From Home Assistant").tag(String?.none)
-                        ForEach(TreadmillProfile.all) { profile in
-                            Text(profile.name).tag(Optional(profile.key))
-                        }
+                    Picker("Live data from", selection: $settings.liveSource) {
+                        ForEach(LiveSource.allCases) { Text($0.title).tag($0) }
                     }
                 } header: {
-                    Text("Treadmill")
+                    Text("Live workouts")
                 } footer: {
-                    Text("Used for live workouts. Leave it on From Home Assistant to use the model set in the integration.")
+                    Text(settings.liveSource == .homeAssistant
+                        ? "Follows the iFIT Treadmill integration's speed and incline, from home or away."
+                        : "Listens for QZ Companion on the treadmill's Wi-Fi network directly. Needs Local Network access, and a build with Apple's multicast entitlement.")
                 }
 
                 Section("Apple Health") {

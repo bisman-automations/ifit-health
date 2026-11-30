@@ -18,10 +18,9 @@ final class AppSettings: ObservableObject {
         didSet { Keychain.set(token, for: "haToken") }
     }
 
-    /// Treadmill model for live workouts. Nil uses the model set in Home
-    /// Assistant, or "Other / not listed" without Home Assistant.
-    @Published var modelOverride: String? {
-        didSet { defaults.set(modelOverride, forKey: "modelOverride") }
+    /// Where live workouts get the treadmill's speed and incline.
+    @Published var liveSource: LiveSource {
+        didSet { defaults.set(liveSource.rawValue, forKey: "liveSource") }
     }
 
     /// Walk or run for live workouts.
@@ -49,7 +48,7 @@ final class AppSettings: ObservableObject {
     private init() {
         baseURL = defaults.string(forKey: "baseURL") ?? ""
         token = Keychain.get("haToken") ?? ""
-        modelOverride = defaults.string(forKey: "modelOverride")
+        liveSource = LiveSource(rawValue: defaults.string(forKey: "liveSource") ?? "") ?? .homeAssistant
         liveKind = WorkoutKind(rawValue: defaults.string(forKey: "liveKind") ?? "") ?? .walk
         useWatch = defaults.object(forKey: "useWatch") as? Bool ?? true
         lastImport = defaults.object(forKey: "lastImport") as? Date
