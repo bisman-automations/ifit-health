@@ -1,6 +1,6 @@
-# iFIT Health: notes for Claude and other coding agents
+# Treadmill Healthlink: notes for Claude and other coding agents
 
-iOS + watchOS app (SwiftUI, HealthKit, CoreBluetooth) that saves iFIT
+iOS + watchOS app (repo ifit-health, bundle IDs below; SwiftUI, HealthKit, CoreBluetooth) that saves iFIT
 treadmill workouts to Apple Health: imported from the iFIT Treadmill Home
 Assistant integration (bisman-automations/ha-ifit), or recorded live over
 Bluetooth, on the Apple Watch when one is paired. Not a Home Assistant

@@ -36,15 +36,15 @@ targets:
     info:
       path: iFITHealth/Info.plist
       properties:
-        CFBundleDisplayName: iFIT Health
+        CFBundleDisplayName: TreadLink
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.healthcare-fitness
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
-        NSHealthShareUsageDescription: iFIT Health reads your weight to estimate calories, and your workouts so it doesn't save a treadmill workout twice.
-        NSHealthUpdateUsageDescription: iFIT Health saves your treadmill workouts, with distance, speed and calories, to Apple Health.
-        NSBluetoothAlwaysUsageDescription: iFIT Health connects to your treadmill over Bluetooth to record live workouts.
-        NSLocalNetworkUsageDescription: iFIT Health connects to your Home Assistant on your home network.
+        NSHealthShareUsageDescription: Treadmill Healthlink reads your weight to estimate calories, and your workouts so it doesn't save a treadmill workout twice.
+        NSHealthUpdateUsageDescription: Treadmill Healthlink saves your treadmill workouts, with distance, speed and calories, to Apple Health.
+        NSBluetoothAlwaysUsageDescription: Treadmill Healthlink connects to your treadmill over Bluetooth to record live workouts.
+        NSLocalNetworkUsageDescription: Treadmill Healthlink connects to your Home Assistant on your home network.
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         UIBackgroundModes: [bluetooth-central, fetch]
@@ -69,13 +69,13 @@ targets:
     info:
       path: iFITHealthWatch/Info.plist
       properties:
-        CFBundleDisplayName: iFIT Health
+        CFBundleDisplayName: TreadLink
         ITSAppUsesNonExemptEncryption: false
         WKApplication: true
         WKCompanionAppBundleIdentifier: com.bismanautomations.ifithealth
         WKBackgroundModes: [workout-processing]
-        NSHealthShareUsageDescription: iFIT Health reads your heart rate and calories during treadmill workouts.
-        NSHealthUpdateUsageDescription: iFIT Health saves your treadmill workouts to Apple Health.
+        NSHealthShareUsageDescription: Treadmill Healthlink reads your heart rate and calories during treadmill workouts.
+        NSHealthUpdateUsageDescription: Treadmill Healthlink saves your treadmill workouts to Apple Health.
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.bismanautomations.ifithealth.watchkitapp

@@ -1,13 +1,13 @@
 <p align="center">
-  <img src="iFITHealth/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="iFIT Health" width="128">
+  <img src="iFITHealth/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="Treadmill Healthlink" width="128">
 </p>
 
-# iFIT Health
+# Treadmill Healthlink
 
 [![CI](https://github.com/bisman-automations/ifit-health/actions/workflows/ci.yml/badge.svg)](https://github.com/bisman-automations/ifit-health/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/bisman-automations/ifit-health)](LICENSE)
 
-An iPhone and Apple Watch app that saves workouts from iFIT treadmills
+An iPhone and Apple Watch app (**TreadLink** on the home screen) that saves workouts from iFIT treadmills
 (ProForm, NordicTrack, Freemotion) to Apple Health, in two ways:
 
 - **Import:** workouts the [iFIT Treadmill](https://github.com/bisman-automations/ha-ifit)

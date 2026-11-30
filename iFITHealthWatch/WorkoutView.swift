@@ -16,7 +16,7 @@ struct WorkoutView: View {
             Image(systemName: "figure.run.treadmill")
                 .font(.largeTitle)
                 .foregroundStyle(.green)
-            Text("Start a workout in iFIT Health on your iPhone.")
+            Text("Start a workout in TreadLink on your iPhone.")
                 .font(.footnote)
                 .multilineTextAlignment(.center)
             if let saved = workout.lastSaved {
