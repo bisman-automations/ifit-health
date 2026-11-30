@@ -1,0 +1,4304 @@
+[
+ {
+  "model": "default",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "default",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "default",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "default",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "default",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "default",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "default",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "default",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "default",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "default",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "default",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "default",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "freemotion_t10_9b_hci",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "freemotion_t10_9b_hci",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "freemotion_t10_9b_hci",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "freemotion_t10_9b_hci",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "freemotion_t10_9b_hci",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "freemotion_t10_9b_hci",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "freemotion_t10_9b_hci",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "freemotion_t10_9b_hci",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "freemotion_t10_9b_hci",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "freemotion_t10_9b_hci",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "freemotion_t10_9b_hci",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "freemotion_t10_9b_hci",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack10",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack10",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack10",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack10",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack10",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack10",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack10",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack10",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "nordictrack10",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack10",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack10",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack10",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_commercial_le",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_commercial_le",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_commercial_le",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_treadmill_commercial_le",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_commercial_le",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_commercial_le",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_commercial_le",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_commercial_le",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_commercial_le",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_commercial_le",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_commercial_le",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_commercial_le",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_elite_800",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_elite_800",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_elite_800",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_elite_800",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_elite_800",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_elite_800",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "nordictrack_elite_800",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "nordictrack_elite_800",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_elite_800",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_elite_800",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "nordictrack_elite_800",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_elite_800",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_exp_5i",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_exp_5i",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_treadmill_exp_5i",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_exp_5i",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_exp_5i",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_exp_5i",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "nordictrack_treadmill_exp_5i",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_exp_5i",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_exp_5i",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_exp_5i",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_exp_5i",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_exp_5i",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_netl18716_0",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_netl18716_0",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_netl18716_0",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_netl18716_0",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_netl18716_0",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_netl18716_0",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_netl18716_0",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_netl18716_0",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_netl18716_0",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_netl18716_0",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_netl18716_0",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_netl18716_0",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_ntl15010_0",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_ntl15010_0",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_ntl15010_0",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_ntl15010_0",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_ntl15010_0",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_ntl15010_0",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_ntl15010_0",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_ntl15010_0",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_ntl15010_0",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_ntl15010_0",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_ntl15010_0",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_incline_trainer_x7i_ntl15010_0",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_l6_0s",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_l6_0s",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_l6_0s",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_l6_0s",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_l6_0s",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_l6_0s",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_l6_0s",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_l6_0s",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_l6_0s",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_l6_0s",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_treadmill_l6_0s",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_l6_0s",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20_treadmill",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20_treadmill",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_s20_treadmill",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20_treadmill",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20_treadmill",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20_treadmill",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "nordictrack_s20_treadmill",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20_treadmill",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20_treadmill",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20_treadmill",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20_treadmill",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20_treadmill",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20i_treadmill",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20i_treadmill",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_s20i_treadmill",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20i_treadmill",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20i_treadmill",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20i_treadmill",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "nordictrack_s20i_treadmill",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20i_treadmill",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20i_treadmill",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20i_treadmill",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20i_treadmill",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s20i_treadmill",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25_treadmill",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "norditrack_s25_treadmill",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "norditrack_s25_treadmill",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "norditrack_s25_treadmill",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "norditrack_s25_treadmill",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "norditrack_s25_treadmill",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "norditrack_s25_treadmill",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25_treadmill",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "norditrack_s25_treadmill",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25_treadmill",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "norditrack_s25_treadmill",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25_treadmill",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25i_treadmill",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25i_treadmill",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25i_treadmill",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "norditrack_s25i_treadmill",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25i_treadmill",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25i_treadmill",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25i_treadmill",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25i_treadmill",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25i_treadmill",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25i_treadmill",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25i_treadmill",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "norditrack_s25i_treadmill",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s30_treadmill",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s30_treadmill",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_s30_treadmill",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s30_treadmill",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s30_treadmill",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s30_treadmill",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "nordictrack_s30_treadmill",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s30_treadmill",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s30_treadmill",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s30_treadmill",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s30_treadmill",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_s30_treadmill",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_series_7",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_series_7",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_series_7",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_series_7",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_series_7",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_series_7",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "nordictrack_series_7",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_series_7",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "nordictrack_series_7",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_series_7",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "nordictrack_series_7",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_series_7",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_tseries5_treadmill",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_tseries5_treadmill",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_tseries5_treadmill",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_tseries5_treadmill",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_tseries5_treadmill",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_tseries5_treadmill",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "nordictrack_tseries5_treadmill",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_tseries5_treadmill",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_tseries5_treadmill",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_tseries5_treadmill",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_tseries5_treadmill",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_tseries5_treadmill",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_t65s_treadmill",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "nordictrack_t65s_treadmill",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill_81_miles",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill_81_miles",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_t65s_treadmill_81_miles",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill_81_miles",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill_81_miles",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill_81_miles",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "nordictrack_t65s_treadmill_81_miles",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill_81_miles",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill_81_miles",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill_81_miles",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill_81_miles",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_treadmill_81_miles",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_83_treadmill",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_83_treadmill",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_t65s_83_treadmill",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_83_treadmill",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_83_treadmill",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_83_treadmill",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "nordictrack_t65s_83_treadmill",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_83_treadmill",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_83_treadmill",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_83_treadmill",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_83_treadmill",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_t65s_83_treadmill",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrackt70",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrackt70",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrackt70",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrackt70",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrackt70",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrackt70",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrackt70",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrackt70",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "nordictrackt70",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrackt70",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrackt70",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrackt70",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_ultra_le",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_ultra_le",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_ultra_le",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "nordictrack_treadmill_ultra_le",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_ultra_le",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_ultra_le",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_ultra_le",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_ultra_le",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_ultra_le",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_ultra_le",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_ultra_le",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "nordictrack_treadmill_ultra_le",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_105_cst",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_105_cst",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_105_cst",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_105_cst",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_105_cst",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_105_cst",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_105_cst",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_105_cst",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_105_cst",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_105_cst",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_treadmill_105_cst",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_105_cst",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1500_pro",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1500_pro",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_1500_pro",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1500_pro",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1500_pro",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1500_pro",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_1500_pro",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1500_pro",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1500_pro",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1500_pro",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1500_pro",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1500_pro",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1800i",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1800i",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1800i",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1800i",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_1800i",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_1800i",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1800i",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1800i",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_1800i",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1800i",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1800i",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_1800i",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_2000_treadmill",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_2000_treadmill",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_2000_treadmill",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_2000_treadmill",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_2000_treadmill",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_2000_treadmill",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_2000_treadmill",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_2000_treadmill",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_2000_treadmill",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_2000_treadmill",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_2000_treadmill",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_2000_treadmill",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_305_cst",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_305_cst",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_305_cst",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_305_cst",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_305_cst",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_305_cst",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_305_cst",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_305_cst",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_305_cst",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_305_cst",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_treadmill_305_cst",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_305_cst",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_505_cst",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_505_cst",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_505_cst",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_505_cst",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_505_cst",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_505_cst",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_505_cst",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_505_cst",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_505_cst",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_505_cst",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_505_cst",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_505_cst",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_2026",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_2026",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_2026",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_2026",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_2026",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_2026",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_2026",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_2026",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_2026",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_2026",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_2026",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_2026",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_505_cst_80_44",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_505_cst_80_44",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_505_cst_80_44",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_505_cst_80_44",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_505_cst_80_44",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_505_cst_80_44",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_505_cst_80_44",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_505_cst_80_44",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_505_cst_80_44",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_505_cst_80_44",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_505_cst_80_44",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_505_cst_80_44",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_575i",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_575i",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_575i",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_575i",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_575i",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_575i",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_575i",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_575i",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_575i",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_575i",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_575i",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_575i",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_595i_proshox2",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_595i_proshox2",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_595i_proshox2",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_595i_proshox2",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_595i_proshox2",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_595i_proshox2",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_595i_proshox2",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_595i_proshox2",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_595i_proshox2",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_595i_proshox2",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_595i_proshox2",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_595i_proshox2",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_705_cst",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_705_cst",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_705_cst",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_705_cst",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_705_cst",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_705_cst",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_705_cst",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_705_cst",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_705_cst",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_705_cst",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_705_cst",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_705_cst",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_0",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_0",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_0",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_0",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_8_0",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_8_0",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_0",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_0",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_8_0",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_0",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_0",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_0",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_8_5_treadmill",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_8_5_treadmill",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_8_5_treadmill",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_8_5_treadmill",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_8_5_treadmill",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_8_5_treadmill",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_8_5_treadmill",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_8_5_treadmill",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_8_5_treadmill",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_8_5_treadmill",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_8_5_treadmill",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_8_5_treadmill",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_7",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_7",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_8_7",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_7",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_7",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_7",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_8_7",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_7",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_7",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_7",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_7",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_8_7",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_9_0",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_9_0",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_9_0",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_9_0",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_9_0",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_9_0",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_9_0",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_9_0",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_9_0",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_9_0",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_9_0",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_9_0",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_995i",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_995i",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_995i",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_995i",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_995i",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_995i",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_995i",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_995i",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_995i",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_995i",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_995i",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_995i",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_c700",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_c700",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_c700",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_c700",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_c700",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_c700",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_c700",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_c700",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_c700",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_c700",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_treadmill_c700",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_c700",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_c960i",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_c960i",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_c960i",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_c960i",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_c960i",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_c960i",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_c960i",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_c960i",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_c960i",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_c960i",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_treadmill_c960i",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_c960i",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_cadence_lt",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_cadence_lt",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": null
+  }
+ },
+ {
+  "model": "proform_cadence_lt",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_cadence_lt",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_cadence_lt",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_cadence_lt",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": null
+  }
+ },
+ {
+  "model": "proform_cadence_lt",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_cadence_lt",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_cadence_lt",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_cadence_lt",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_cadence_lt",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_cadence_lt",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tl",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tl",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_carbon_tl",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tl",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tl",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tl",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_carbon_tl",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tl",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tl",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tl",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tl",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tl",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_carbon_tls",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_carbon_tls",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_carbon_tls",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_carbon_tls",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_carbon_tls",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_carbon_tls",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_carbon_tls",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_carbon_tls",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_carbon_tls",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_carbon_tls",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_carbon_tls",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_carbon_tls",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_treadmill",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_treadmill",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_treadmill",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_carbon_tlx_treadmill",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_treadmill",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_treadmill",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_treadmill",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_carbon_tlx_treadmill",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_treadmill",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_treadmill",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_treadmill",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_treadmill",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_v84_314_treadmill",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_v84_314_treadmill",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_v84_314_treadmill",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_carbon_tlx_v84_314_treadmill",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_v84_314_treadmill",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_v84_314_treadmill",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_v84_314_treadmill",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_carbon_tlx_v84_314_treadmill",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_v84_314_treadmill",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_v84_314_treadmill",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_v84_314_treadmill",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_carbon_tlx_v84_314_treadmill",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_0",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_0",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_0",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_0",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_0",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_0",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_0",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_0",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_0",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_0",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_0",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_cst_505_pftl59420_0",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_300i",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_300i",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_300i",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_300i",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_performance_300i",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_performance_300i",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_300i",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_300i",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_performance_300i",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_300i",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_300i",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_300i",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_400i",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_400i",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_400i",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_400i",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_performance_400i",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_performance_400i",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_400i",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_400i",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_performance_400i",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_400i",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_400i",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_performance_400i",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_pro_1000_treadmill",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_pro_1000_treadmill",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_pro_1000_treadmill",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_pro_1000_treadmill",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_pro_1000_treadmill",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_pro_1000_treadmill",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_pro_1000_treadmill",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_pro_1000_treadmill",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_pro_1000_treadmill",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_pro_1000_treadmill",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_pro_1000_treadmill",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_pro_1000_treadmill",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_proshox2",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_proshox2",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_proshox2",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_proshox2",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_proshox2",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_proshox2",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_proshox2",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_proshox2",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_proshox2",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_proshox2",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_proshox2",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_proshox2",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_se",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_se",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_se",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_se",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_se",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_se",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_se",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_se",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_se",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_se",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_se",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_se",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_3_0",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_3_0",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_3_0",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_3_0",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_3_0",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_3_0",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_3_0",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_3_0",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_3_0",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_3_0",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_3_0",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_3_0",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_55",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_55",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_55",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_55",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_55",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_55",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_55",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_55",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_55",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_55",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_55",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_55",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_6_0",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_6_0",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_6_0",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_6_0",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_6_0",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_6_0",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_6_0",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_6_0",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_6_0",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_6_0",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_6_0",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_6_0",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_70",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_70",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_70",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_70",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_70",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_70",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_70",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_70",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_70",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_70",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_70",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_70",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_8_5",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_8_5",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_8_5",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_8_5",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_8_5",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_8_5",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_8_5",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_8_5",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_sport_8_5",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_8_5",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_8_5",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_sport_8_5",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_trainer_8_0",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_trainer_8_0",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_trainer_8_0",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_trainer_8_0",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_trainer_8_0",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_trainer_8_0",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_trainer_8_0",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": {
+   "speed_kph": 0.0,
+   "incline_percent": 0.0
+  }
+ },
+ {
+  "model": "proform_trainer_8_0",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_int_0",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_int_0",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_int_0",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_int_0",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_int_0",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_int_0",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_int_0",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_int_0",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_int_0",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_int_0",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_int_0",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_int_0",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_0",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_0",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_0",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_0",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_0",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_0",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": {
+   "speed_kph": 12.34,
+   "incline_percent": -3.0
+  }
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_0",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_0",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_0",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_0",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_0",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_trainer_8_0_pftl59721_0",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_z1300i",
+  "frame": "001201040210112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_z1300i",
+  "frame": "00120104022e112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_z1300i",
+  "frame": "00120104022f112233442503fa00000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_z1300i",
+  "frame": "001201040231112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_z1300i",
+  "frame": "001201040234112233442503fa00000000000000",
+  "expected": {
+   "speed_kph": 8.05,
+   "incline_percent": 2.5
+  }
+ },
+ {
+  "model": "proform_treadmill_z1300i",
+  "frame": "00120104022e11223344d204d4fe000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_z1300i",
+  "frame": "00120104022f1122334400000000881300000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_z1300i",
+  "frame": "001201040231112233445802960000000000ffff",
+  "expected": {
+   "speed_kph": 6.0,
+   "incline_percent": 1.5
+  }
+ },
+ {
+  "model": "proform_treadmill_z1300i",
+  "frame": "00120104022e112233446400ffffffffffffffff",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_z1300i",
+  "frame": "00120104021c1122334400000000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_z1300i",
+  "frame": "00120104022e11223344640000000000000000",
+  "expected": null
+ },
+ {
+  "model": "proform_treadmill_z1300i",
+  "frame": "01120104022e1122334464000000000000000000",
+  "expected": null
+ }
+]

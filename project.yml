@@ -1,0 +1,81 @@
+# Generate the Xcode project with XcodeGen: `xcodegen generate`.
+# The .xcodeproj is not committed; this file is the source of truth.
+name: iFITHealth
+options:
+  bundleIdPrefix: com.bismanautomations
+  deploymentTarget:
+    iOS: "18.0"
+    watchOS: "11.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Base.xcconfig
+  Release: Config/Base.xcconfig
+packages:
+  IFitKit:
+    path: Packages/IFitKit
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  iFITHealth:
+    type: application
+    platform: iOS
+    sources:
+      - iFITHealth
+      - Shared
+    dependencies:
+      - package: IFitKit
+      - target: iFITHealthWatch
+    entitlements:
+      path: iFITHealth/iFITHealth.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    info:
+      path: iFITHealth/Info.plist
+      properties:
+        CFBundleDisplayName: iFIT Health
+        LSApplicationCategoryType: public.app-category.healthcare-fitness
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSHealthShareUsageDescription: iFIT Health reads your weight to estimate calories, and your workouts so it doesn't save a treadmill workout twice.
+        NSHealthUpdateUsageDescription: iFIT Health saves your treadmill workouts, with distance, speed and calories, to Apple Health.
+        NSBluetoothAlwaysUsageDescription: iFIT Health connects to your treadmill over Bluetooth to record live workouts.
+        NSLocalNetworkUsageDescription: iFIT Health connects to your Home Assistant on your home network.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UIBackgroundModes: [bluetooth-central, fetch]
+        BGTaskSchedulerPermittedIdentifiers: [com.bismanautomations.ifithealth.import]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bismanautomations.ifithealth
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+    scheme: {}
+  iFITHealthWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - iFITHealthWatch
+      - Shared
+    entitlements:
+      path: iFITHealthWatch/iFITHealthWatch.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+        com.apple.developer.healthkit.access: []
+    info:
+      path: iFITHealthWatch/Info.plist
+      properties:
+        CFBundleDisplayName: iFIT Health
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: com.bismanautomations.ifithealth
+        WKBackgroundModes: [workout-processing]
+        NSHealthShareUsageDescription: iFIT Health reads your heart rate and calories during treadmill workouts.
+        NSHealthUpdateUsageDescription: iFIT Health saves your treadmill workouts to Apple Health.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bismanautomations.ifithealth.watchkitapp
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    scheme: {}
