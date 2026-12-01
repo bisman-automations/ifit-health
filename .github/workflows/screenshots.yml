@@ -35,16 +35,29 @@ jobs:
 
       - name: Create simulators
         run: |
-          pick() { # newest device type whose name matches $1
-            xcrun simctl list devicetypes -j \
-              | python3 -c "import json,sys,re; t=[d for d in json.load(sys.stdin)['devicetypes'] if re.search(sys.argv[1], d['name'])]; print(t[-1]['identifier'])" "$1"
+          # Newest available runtime for platform $1, and the newest device
+          # type it supports whose name matches $2.
+          pick() {
+            xcrun simctl list runtimes -j | python3 -c '
+          import json, re, sys
+          rs = [r for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and r["platform"] == sys.argv[1]]
+          for r in reversed(rs):
+              ts = [t for t in r.get("supportedDeviceTypes", []) if re.search(sys.argv[2], t["name"])]
+              if ts:
+                  print(ts[-1]["identifier"], r["identifier"])
+                  break
+          else:
+              sys.exit("no " + sys.argv[1] + " device matching " + sys.argv[2])
+          ' "$1" "$2"
           }
-          runtime() { # newest available runtime for platform $1
-            xcrun simctl list runtimes -j \
-              | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['isAvailable'] and x['platform']==sys.argv[1]]; print(r[-1]['identifier'])" "$1"
-          }
-          phone=$(xcrun simctl create shot-phone "$(pick 'iPhone .*Pro Max')" "$(runtime iOS)")
-          watch=$(xcrun simctl create shot-watch "$(pick 'Apple Watch Ultra')" "$(runtime watchOS)")
+          read -r type rt <<< "$(pick iOS 'iPhone .*Pro Max')"
+          echo "iPhone: $type on $rt"
+          phone=$(xcrun simctl create shot-phone "$type" "$rt")
+          watch=""
+          if read -r type rt <<< "$(pick watchOS 'Apple Watch Ultra')"; then
+            echo "Watch: $type on $rt"
+            watch=$(xcrun simctl create shot-watch "$type" "$rt") || watch=""
+          fi
           echo "PHONE=$phone" >> "$GITHUB_ENV"
           echo "WATCH=$watch" >> "$GITHUB_ENV"
           xcrun simctl list devices | grep shot-
@@ -71,6 +84,7 @@ jobs:
           shot 3-settings 5 -initialTab settings -demoStartLive NO
 
       - name: Apple Watch screenshot
+        if: env.WATCH != ''
         continue-on-error: true
         run: |
           app=build/Build/Products/Debug-watchsimulator/TreadmillHealthlinkWatch.app
