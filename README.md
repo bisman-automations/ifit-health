@@ -117,6 +117,18 @@ and starts again each week.
 Every workout the app saves has the metadata key `TreadmillHealthlink` (`live` or
 `imported`), which is how imports skip time a live workout covers.
 
+## Demo mode
+
+**Settings → Try the demo** shows a sample treadmill and workouts and a
+simulated live workout, for App Review and for trying the app without Home
+Assistant. Nothing from demo mode is saved to Apple Health. The App Store
+screenshots come from it: run **Screenshots** from the Actions tab and
+download the `app-store-screenshots` artifact (6.9-inch iPhone and Apple
+Watch).
+
+The privacy policy and support pages are `docs/privacy.html` and
+`docs/support.html`, served by GitHub Pages.
+
 ## Releases
 
 1. Every push to `main` refreshes a draft GitHub release for the version

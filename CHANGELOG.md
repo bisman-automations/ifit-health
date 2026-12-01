@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-12-01
+
+First App Store release.
+
+### Added
+
+- Demo mode: **Try the demo** in Settings shows a sample treadmill and workouts and a simulated live workout, for trying the app without Home Assistant. Nothing from it is saved to Apple Health.
+- Privacy policy and support pages (GitHub Pages), and a workflow that makes the App Store screenshots from demo mode.
+
 ## [0.4.0] - 2026-12-01
 
 ### Added
@@ -57,6 +66,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Live workouts that follow the treadmill's speed and incline through Home Assistant, in whichever unit its Speed sensor uses, recorded on the Apple Watch for heart rate and calories when one is paired.
 - Workouts covered by a live workout are not imported again.
 
+[1.0.0]: https://github.com/bisman-automations/treadmill-healthlink/compare/v0.4.0...v1.0.0
 [0.4.0]: https://github.com/bisman-automations/treadmill-healthlink/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/bisman-automations/treadmill-healthlink/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/bisman-automations/treadmill-healthlink/compare/v0.1.3...v0.2.0

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Treadmill Healthlink: Support</title>
+  <style>
+    body { font: 17px/1.5 -apple-system, system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; color: #1d1d1f; }
+    h2 { margin-top: 2rem; font-size: 1.15rem; }
+    @media (prefers-color-scheme: dark) { body { background: #000; color: #f5f5f7; } a { color: #2997ff; } }
+  </style>
+</head>
+<body>
+  <h1>Treadmill Healthlink support</h1>
+  <p>Treadmill Healthlink saves treadmill workouts recorded in Home Assistant to Apple Health, and runs live treadmill workouts on Apple Watch.</p>
+
+  <h2>What you need</h2>
+  <ul>
+    <li>Home Assistant with the <a href="https://github.com/bisman-automations/ha-treadmill-mgmt">Treadmill Mgmt</a> integration.</li>
+    <li>A touchscreen treadmill running the <a href="https://github.com/bisman-automations/treadlink-console">TreadLink Console</a> app, paired with Treadmill Mgmt.</li>
+    <li>iPhone with iOS 18 or later; Apple Watch with watchOS 11 or later (optional).</li>
+  </ul>
+
+  <h2>Getting started</h2>
+  <ol>
+    <li>Open <strong>Settings</strong> in the app and tap your Home Assistant in the list, or type its address.</li>
+    <li>Tap <strong>Sign in with Home Assistant</strong> and log in.</li>
+    <li>Allow access to Health when asked. Workouts recorded by Home Assistant are saved to Apple Health whenever you open the app.</li>
+  </ol>
+  <p>No Home Assistant yet? Tap <strong>Try the demo</strong> in Settings.</p>
+
+  <h2>Common questions</h2>
+  <p><strong>Home Assistant doesn't appear in the list.</strong> Your iPhone needs to be on the same Wi-Fi, with Local Network access allowed for the app (iPhone Settings &gt; Privacy &amp; Security &gt; Local Network). You can always type the address instead.</p>
+  <p><strong>"No treadmill is set up."</strong> Add Treadmill Mgmt in Home Assistant and pair the treadmill first.</p>
+  <p><strong>A workout is missing from Health.</strong> Open the Workouts tab and pull to refresh. Home Assistant keeps the last 100 workouts.</p>
+
+  <h2>Contact</h2>
+  <p>Report a problem or ask a question at <a href="https://github.com/bisman-automations/treadmill-healthlink/issues">github.com/bisman-automations/treadmill-healthlink/issues</a>.</p>
+  <p><a href="privacy.html">Privacy Policy</a></p>
+</body>
+</html>

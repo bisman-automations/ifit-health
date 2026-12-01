@@ -19,7 +19,13 @@ struct TreadmillHealthlinkWatchApp: App {
         WindowGroup {
             WorkoutView()
                 .environmentObject(WorkoutManager.shared)
-                .task { await WorkoutManager.shared.requestAuthorization() }
+                .task {
+                    if UserDefaults.standard.bool(forKey: "demoMode") {
+                        WorkoutManager.shared.showDemo()
+                    } else {
+                        await WorkoutManager.shared.requestAuthorization()
+                    }
+                }
         }
     }
 }

@@ -65,7 +65,25 @@ final class WorkoutManager: NSObject, ObservableObject {
 
     /// End the workout from the watch.
     func end() {
+        if session == nil, isRunning {
+            // Demo screen: nothing to save.
+            isRunning = false
+            startDate = nil
+            return
+        }
         session?.end()
+    }
+
+    /// For the App Store screenshots (`-demoMode YES`): a workout in progress
+    /// with sample values. No workout session runs and nothing is saved.
+    func showDemo() {
+        guard session == nil else { return }
+        startDate = Date().addingTimeInterval(-(18 * 60 + 42))
+        speedKph = 6.2
+        distanceKm = 1.84
+        heartRate = 128
+        activeEnergyKcal = 96
+        isRunning = true
     }
 
     // MARK: - From the phone

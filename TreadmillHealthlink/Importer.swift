@@ -56,6 +56,13 @@ final class Importer: ObservableObject {
         }
     }
 
+    /// Forget the sample workouts when leaving demo mode.
+    func clearDemo() {
+        recent = []
+        inHealth = []
+        lastMessage = nil
+    }
+
     /// This week's totals for the home screen widget.
     private func updateWidget() {
         WeeklySummary.make(starts: recent.map {
@@ -65,6 +72,9 @@ final class Importer: ObservableObject {
     }
 
     private func message(for result: SyncResult) -> String {
+        if settings.isDemo {
+            return "Demo mode: these sample workouts aren't saved to Apple Health. Sign in to your Home Assistant in Settings to sync real ones."
+        }
         var parts: [String] = []
         if result.saved > 0 {
             parts.append("Saved \(result.saved) workout\(result.saved == 1 ? "" : "s") to Apple Health.")
@@ -81,6 +91,12 @@ final class Importer: ObservableObject {
     }
 
     private func sync() async throws -> SyncResult {
+        if settings.isDemo {
+            // Sample workouts are shown, never saved: Health holds real data only.
+            recent = DemoData.workouts()
+            inHealth = []
+            return SyncResult(total: recent.count)
+        }
         let client = try await HomeAssistantClient.fromSettings(settings)
         try await health.requestAuthorization()
         let started = Date()

@@ -19,6 +19,12 @@ final class AppSettings: ObservableObject {
         didSet { Keychain.set(token, for: "haToken") }
     }
 
+    /// Demo mode: sample treadmill and workouts, nothing saved to Health.
+    /// Also set by launching with `-demoMode YES` (screenshots).
+    @Published var isDemo: Bool {
+        didSet { defaults.set(isDemo, forKey: "demoMode") }
+    }
+
     /// Signed in with Home Assistant's login ("Sign in with Home Assistant").
     @Published private(set) var isSignedIn: Bool
     private var accessToken: String?
@@ -46,6 +52,7 @@ final class AppSettings: ObservableObject {
         baseURL = defaults.string(forKey: "baseURL") ?? ""
         token = Keychain.get("haToken") ?? ""
         isSignedIn = Keychain.get("haRefreshToken") != nil
+        isDemo = defaults.bool(forKey: "demoMode")
         liveKind = WorkoutKind(rawValue: defaults.string(forKey: "liveKind") ?? "") ?? .walk
         useWatch = defaults.object(forKey: "useWatch") as? Bool ?? true
         lastImport = defaults.object(forKey: "lastImport") as? Date
@@ -54,7 +61,7 @@ final class AppSettings: ObservableObject {
     }
 
     var isHomeAssistantConfigured: Bool {
-        homeAssistantURL != nil && (isSignedIn || !token.isEmpty)
+        isDemo || (homeAssistantURL != nil && (isSignedIn || !token.isEmpty))
     }
 
     var homeAssistantURL: URL? {

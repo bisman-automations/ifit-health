@@ -12,7 +12,9 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                if settings.isSignedIn {
+                if settings.isDemo {
+                    demoSection
+                } else if settings.isSignedIn {
                     signedInSection
                 } else {
                     signInSection
@@ -25,8 +27,25 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
-            .onAppear { if !settings.isSignedIn { discovery.start() } }
+            .onAppear { if !settings.isSignedIn && !settings.isDemo { discovery.start() } }
             .onDisappear { discovery.stop() }
+        }
+    }
+
+    // MARK: - Demo
+
+    private var demoSection: some View {
+        Section {
+            LabeledContent("Home Assistant", value: "Demo")
+            Button("Leave demo mode") {
+                settings.isDemo = false
+                Importer.shared.clearDemo()
+                discovery.start()
+            }
+        } header: {
+            Text("Home Assistant")
+        } footer: {
+            Text("Demo mode shows a sample treadmill and workouts, and a simulated live workout. Nothing is saved to Apple Health.")
         }
     }
 
@@ -102,6 +121,17 @@ struct SettingsView: View {
                     if let message { Text(message) }
                     Text("Needs the Treadmill Mgmt integration. You sign in on your own Home Assistant's login page; your password never goes to this app.")
                 }
+            }
+
+            Section {
+                Button("Try the demo") {
+                    settings.isDemo = true
+                    discovery.stop()
+                    message = nil
+                    Task { try? await Importer.shared.importNew() }
+                }
+            } footer: {
+                Text("No Home Assistant yet? See the app with a sample treadmill and workouts. Nothing is saved to Apple Health.")
             }
 
             Section {

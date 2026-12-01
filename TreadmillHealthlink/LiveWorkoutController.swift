@@ -81,6 +81,10 @@ final class LiveWorkoutController: NSObject, ObservableObject {
         guard !isActive else { return }
         kind = settings.liveKind
         resetMetrics()
+        if settings.isDemo {
+            startDemo()
+            return
+        }
         do {
             try await health.requestAuthorization()
             phase = .preparing("Waiting for the treadmill…")
@@ -104,6 +108,29 @@ final class LiveWorkoutController: NSObject, ObservableObject {
     }
 
     private enum Feed { case speed, incline, heartRate }
+
+    /// Demo mode: a simulated treadmill, nothing saved to Apple Health.
+    private var isDemoWorkout = false
+
+    private func startDemo() {
+        isDemoWorkout = true
+        onWatch = false
+        let started = Date()
+        startDate = started
+        lastTick = started
+        feedTask = Task { [weak self] in
+            while !Task.isCancelled {
+                let sample = DemoData.live(elapsed: Date().timeIntervalSince(started))
+                self?.received(.speed, sample.speedKph)
+                self?.received(.incline, sample.inclinePercent)
+                self?.received(.heartRate, sample.heartRate)
+                try? await Task.sleep(for: .seconds(1))
+            }
+        }
+        phase = .running
+        liveActivity.start(kind: kind.title, startDate: started, state: activityState())
+        startTicking()
+    }
 
     private func startFeed() async throws {
         let client = try await HomeAssistantClient.fromSettings(settings)
@@ -309,6 +336,11 @@ final class LiveWorkoutController: NSObject, ObservableObject {
         phase = .ending
         tickTask?.cancel()
         tickTask = nil
+        if isDemoWorkout {
+            isDemoWorkout = false
+            finishUp(message: "Demo workout ended. Nothing was saved to Apple Health.")
+            return
+        }
         if let mirrored {
             try? await mirrored.sendToRemoteWorkoutSession(data: LiveMessage.end.encoded())
             await waitForWatchToSave()

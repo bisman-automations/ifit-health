@@ -40,6 +40,12 @@ release and commit rules below still do.
 ## Conventions
 
 - Read-only: never send anything to the treadmill or TreadLink Console.
+- Demo mode (`AppSettings.isDemo`, `DemoData`) must never write to
+  HealthKit: Apple requires Health to hold real data only. Launch
+  arguments `-demoMode YES -initialTab live|workouts|settings
+  -demoStartLive YES` drive `screenshots.yml`.
+- `docs/privacy.html` is the App Store privacy policy; keep it in step
+  with what the app actually does with data.
 - Home Assistant states are in the user's units: convert the Speed sensor
   with its `unit_of_measurement` (`LiveWorkoutController.kph`).
 - The `treadmill_mgmt.get_sessions` response shape is a contract with ha-treadmill-mgmt
