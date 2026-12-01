@@ -92,7 +92,15 @@ struct HomeAssistantClient {
 
     /// Follow entity states over Home Assistant's WebSocket API
     /// (`subscribe_entities`). Yields (entity ID, state) on every change.
-    func states(of entityIds: [String]) -> AsyncThrowingStream<(String, String), Error> {
+    /// A new state for one entity, with its unit of measurement when
+    /// Home Assistant sent it (the first time, and whenever it changes).
+    struct StateUpdate: Sendable {
+        let entityId: String
+        let state: String
+        let unit: String?
+    }
+
+    func states(of entityIds: [String]) -> AsyncThrowingStream<StateUpdate, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
                 do {
@@ -108,7 +116,7 @@ struct HomeAssistantClient {
 
     private func streamStates(
         _ entityIds: [String],
-        into continuation: AsyncThrowingStream<(String, String), Error>.Continuation
+        into continuation: AsyncThrowingStream<StateUpdate, Error>.Continuation
     ) async throws {
         guard var components = URLComponents(url: baseURL, resolvingAgainstBaseURL: false) else {
             throw HomeAssistantError.notConfigured
@@ -155,15 +163,17 @@ struct HomeAssistantClient {
                   let event = message["event"] as? [String: Any]
             else { continue }
             // "a": full states added; "c": changes ("+" holds new values).
+            // In both, "s" is the state and "a" the (changed) attributes.
+            func yield(_ entityId: String, _ compressed: [String: Any]?) {
+                guard let compressed, let state = compressed["s"] as? String else { return }
+                let unit = (compressed["a"] as? [String: Any])?["unit_of_measurement"] as? String
+                continuation.yield(StateUpdate(entityId: entityId, state: state, unit: unit))
+            }
             for (entityId, value) in event["a"] as? [String: Any] ?? [:] {
-                if let state = (value as? [String: Any])?["s"] as? String {
-                    continuation.yield((entityId, state))
-                }
+                yield(entityId, value as? [String: Any])
             }
             for (entityId, value) in event["c"] as? [String: Any] ?? [:] {
-                if let state = ((value as? [String: Any])?["+"] as? [String: Any])?["s"] as? String {
-                    continuation.yield((entityId, state))
-                }
+                yield(entityId, (value as? [String: Any])?["+"] as? [String: Any])
             }
         }
     }

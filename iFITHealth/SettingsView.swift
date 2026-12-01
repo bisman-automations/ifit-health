@@ -30,18 +30,6 @@ struct SettingsView: View {
                     }
                 }
 
-                Section {
-                    Picker("Live data from", selection: $settings.liveSource) {
-                        ForEach(LiveSource.allCases) { Text($0.title).tag($0) }
-                    }
-                } header: {
-                    Text("Live workouts")
-                } footer: {
-                    Text(settings.liveSource == .homeAssistant
-                        ? "Follows the iFIT Treadmill integration's speed and incline, from home or away."
-                        : "Listens for QZ Companion on the treadmill's Wi-Fi network directly. Needs Local Network access, and a build with Apple's multicast entitlement.")
-                }
-
                 Section("Apple Health") {
                     Button("Allow access to Health") {
                         Task { try? await HealthStore.shared.requestAuthorization() }

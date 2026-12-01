@@ -14,15 +14,6 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  ifitkit:
-    name: IFitKit tests
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
-        with:
-          persist-credentials: false
-      - run: swift test --package-path Packages/IFitKit
-
   app:
     name: Build iOS and watchOS apps
     runs-on: macos-15

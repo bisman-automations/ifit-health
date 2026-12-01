@@ -1,28 +1,12 @@
 import Foundation
 import HealthKit
-import IFitKit
-
-/// Where live workouts get the treadmill's speed and incline.
-enum LiveSource: String, CaseIterable, Identifiable {
-    /// The iFIT Treadmill integration's entities, over Home Assistant's WebSocket API.
-    case homeAssistant
-    /// QZ Companion's broadcasts, received by the iPhone itself.
-    case wifi
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .homeAssistant: "Home Assistant"
-        case .wifi: "Treadmill Wi-Fi"
-        }
-    }
-}
 
 /// Runs a live treadmill workout from the iPhone.
 ///
-/// Speed and incline come from Home Assistant or straight from the console's
-/// broadcasts; distance is worked out here from the speed, every second.
+/// Speed and incline come from the iFIT Treadmill integration's entities,
+/// over Home Assistant's WebSocket API (the treadmill sends them to Home
+/// Assistant with the TreadLink Console app); distance is worked out here
+/// from the speed, every second.
 /// With an Apple Watch, the workout runs on the watch, mirrored to the
 /// phone: the watch measures heart rate and calories and the phone sends it
 /// the treadmill's distance. Without one, the phone records the workout
@@ -58,8 +42,6 @@ final class LiveWorkoutController: NSObject, ObservableObject {
     private var kind: WorkoutKind = .walk
     private var feedTask: Task<Void, Never>?
     private var tickTask: Task<Void, Never>?
-    private var listener: ConsoleListener?
-    private var consoleHost: String?
     private var lastReading: Date?
     private var lastTick: Date?
     private var firstReading: CheckedContinuation<Void, Error>?
@@ -101,7 +83,7 @@ final class LiveWorkoutController: NSObject, ObservableObject {
         do {
             try await health.requestAuthorization()
             phase = .preparing("Waiting for the treadmill…")
-            try startFeed(settings.liveSource)
+            try startFeed()
             try await waitForFirstReading()
 
             if settings.useWatch, await startOnWatch() {
@@ -119,21 +101,12 @@ final class LiveWorkoutController: NSObject, ObservableObject {
         }
     }
 
-    private func startFeed(_ source: LiveSource) throws {
-        switch source {
-        case .homeAssistant:
-            let client = try HomeAssistantClient.fromSettings(settings)
-            feedTask = Task { [weak self] in
-                await self?.followHomeAssistant(client)
-            }
-        case .wifi:
-            let listener = ConsoleListener { host, readings in
-                Task { @MainActor in
-                    LiveWorkoutController.shared.received(readings, from: host)
-                }
-            }
-            try listener.start()
-            self.listener = listener
+    private enum Feed { case speed, incline, heartRate }
+
+    private func startFeed() throws {
+        let client = try HomeAssistantClient.fromSettings(settings)
+        feedTask = Task { [weak self] in
+            await self?.followHomeAssistant(client)
         }
     }
 
@@ -144,34 +117,48 @@ final class LiveWorkoutController: NSObject, ObservableObject {
                 return
             }
             let entities = treadmill.entities
-            var kinds: [String: ReadingKind] = [:]
-            if let id = entities.speed { kinds[id] = .speed }
-            if let id = entities.incline { kinds[id] = .incline }
-            if let id = entities.heartRate { kinds[id] = .heartRate }
-            for try await (entityId, state) in client.states(of: Array(kinds.keys)) {
-                guard let kind = kinds[entityId], let value = Double(state) else { continue }
-                received([Reading(kind: kind, value: value)], from: "home-assistant")
+            var feeds: [String: Feed] = [:]
+            if let id = entities.speed { feeds[id] = .speed }
+            if let id = entities.incline { feeds[id] = .incline }
+            if let id = entities.heartRate { feeds[id] = .heartRate }
+            var units: [String: String] = [:]
+            for try await update in client.states(of: Array(feeds.keys)) {
+                if let unit = update.unit { units[update.entityId] = unit }
+                guard let feed = feeds[update.entityId], let value = Double(update.state) else { continue }
+                switch feed {
+                case .speed:
+                    // The Speed sensor is in whatever unit the user picked.
+                    received(.speed, Self.kph(value, unit: units[update.entityId]))
+                case .incline: received(.incline, value)
+                case .heartRate: received(.heartRate, value)
+                }
             }
         } catch {
             fail(waiting: error)
         }
     }
 
-    private func received(_ readings: [Reading], from host: String) {
-        // Several consoles on one network: follow the first one heard.
-        if consoleHost == nil { consoleHost = host }
-        guard host == consoleHost else { return }
-        for reading in readings {
-            switch reading.kind {
-            case .speed: speedKph = reading.value
-            case .incline: inclinePercent = reading.value
-            case .heartRate where !onWatch: heartRate = reading.value
-            default: break
-            }
+    /// km/h from a speed in Home Assistant's unit (km/h when unknown).
+    static func kph(_ value: Double, unit: String?) -> Double {
+        switch unit {
+        case "mph": value * 1.609344
+        case "m/s": value * 3.6
+        case "ft/s": value * 1.09728
+        case "kn": value * 1.852
+        default: value
+        }
+    }
+
+    private func received(_ feed: Feed, _ value: Double) {
+        switch feed {
+        case .speed: speedKph = value
+        case .incline: inclinePercent = value
+        case .heartRate where !onWatch: heartRate = value
+        case .heartRate: break
         }
         lastReading = Date()
         feedProblem = nil
-        if let waiter = firstReading, readings.contains(where: { $0.kind == .speed }) {
+        if let waiter = firstReading, feed == .speed {
             firstReading = nil
             waiter.resume()
         }
@@ -184,9 +171,7 @@ final class LiveWorkoutController: NSObject, ObservableObject {
                 try? await Task.sleep(for: .seconds(20))
                 guard let self, let waiter = self.firstReading else { return }
                 self.firstReading = nil
-                waiter.resume(throwing: self.settings.liveSource == .wifi
-                    ? LiveError.noBroadcasts
-                    : LiveError.homeAssistantNotReceiving)
+                waiter.resume(throwing: LiveError.homeAssistantNotReceiving)
             }
         }
     }
@@ -205,9 +190,6 @@ final class LiveWorkoutController: NSObject, ObservableObject {
         feedTask = nil
         tickTask?.cancel()
         tickTask = nil
-        listener?.stop()
-        listener = nil
-        consoleHost = nil
     }
 
     private func startOnWatch() async -> Bool {
@@ -411,16 +393,13 @@ final class LiveWorkoutController: NSObject, ObservableObject {
 }
 
 enum LiveError: LocalizedError {
-    case noBroadcasts
     case homeAssistantNotReceiving
     case noTreadmillInHomeAssistant
 
     var errorDescription: String? {
         switch self {
-        case .noBroadcasts:
-            "Nothing heard from the treadmill. Check it's on, QZ Companion is running, the iPhone is on the same Wi-Fi, and Local Network access is allowed for this app. Receiving broadcasts also needs Apple's multicast entitlement in this build; without it, use Home Assistant as the live data source."
         case .homeAssistantNotReceiving:
-            "Home Assistant isn't receiving data from the treadmill. Check it's on and QZ Companion is running."
+            "Home Assistant isn't receiving data from the treadmill. Check it's on and the TreadLink Console app on the treadmill shows it's sending."
         case .noTreadmillInHomeAssistant:
             "No treadmill is set up in the iFIT Treadmill integration."
         }

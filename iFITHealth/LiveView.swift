@@ -53,13 +53,10 @@ struct LiveView: View {
     }
 
     private var hint: String {
-        var lines = ["Switch the treadmill on first, with QZ Companion running on its console."]
-        switch settings.liveSource {
-        case .homeAssistant:
-            lines.append("Speed and incline come from Home Assistant.")
-        case .wifi:
-            lines.append("Speed and incline come straight from the treadmill over Wi-Fi.")
-        }
+        var lines = [
+            "Switch the treadmill on first.",
+            "Speed and incline come from Home Assistant, which the TreadLink Console app on the treadmill keeps up to date.",
+        ]
         if settings.useWatch {
             lines.append("With your Apple Watch, the workout runs on the watch for heart rate and calories.")
         }

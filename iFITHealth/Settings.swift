@@ -18,11 +18,6 @@ final class AppSettings: ObservableObject {
         didSet { Keychain.set(token, for: "haToken") }
     }
 
-    /// Where live workouts get the treadmill's speed and incline.
-    @Published var liveSource: LiveSource {
-        didSet { defaults.set(liveSource.rawValue, forKey: "liveSource") }
-    }
-
     /// Walk or run for live workouts.
     @Published var liveKind: WorkoutKind {
         didSet { defaults.set(liveKind.rawValue, forKey: "liveKind") }
@@ -43,7 +38,6 @@ final class AppSettings: ObservableObject {
     private init() {
         baseURL = defaults.string(forKey: "baseURL") ?? ""
         token = Keychain.get("haToken") ?? ""
-        liveSource = LiveSource(rawValue: defaults.string(forKey: "liveSource") ?? "") ?? .homeAssistant
         liveKind = WorkoutKind(rawValue: defaults.string(forKey: "liveKind") ?? "") ?? .walk
         useWatch = defaults.object(forKey: "useWatch") as? Bool ?? true
         lastImport = defaults.object(forKey: "lastImport") as? Date
