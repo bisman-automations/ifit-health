@@ -18,7 +18,7 @@ struct ImportWorkoutsIntent: AppIntent {
     }
 }
 
-struct IFitHealthShortcuts: AppShortcutsProvider {
+struct TreadmillHealthlinkShortcuts: AppShortcutsProvider {
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: ImportWorkoutsIntent(),

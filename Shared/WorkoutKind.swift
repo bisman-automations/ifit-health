@@ -38,7 +38,7 @@ enum WorkoutKind: String, CaseIterable, Identifiable, Codable {
 enum HealthMetadata {
     /// Prefix of the sync identifier for workouts imported from Home Assistant,
     /// followed by the Home Assistant session id.
-    static let importedPrefix = "ifit-ha-"
+    static let importedPrefix = "treadlink-ha-"
     /// Prefix of the sync identifier for live workouts.
-    static let livePrefix = "ifit-live-"
+    static let livePrefix = "treadlink-live-"
 }

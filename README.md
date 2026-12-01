@@ -1,17 +1,16 @@
 <p align="center">
-  <img src="iFITHealth/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="Treadmill Healthlink" width="128">
+  <img src="TreadmillHealthlink/Assets.xcassets/AppIcon.appiconset/AppIcon.png" alt="Treadmill Healthlink" width="128">
 </p>
 
 # Treadmill Healthlink
 
-[![CI](https://github.com/bisman-automations/ifit-health/actions/workflows/ci.yml/badge.svg)](https://github.com/bisman-automations/ifit-health/actions/workflows/ci.yml)
-[![License](https://img.shields.io/github/license/bisman-automations/ifit-health)](LICENSE)
+[![CI](https://github.com/bisman-automations/treadmill-healthlink/actions/workflows/ci.yml/badge.svg)](https://github.com/bisman-automations/treadmill-healthlink/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/bisman-automations/treadmill-healthlink)](LICENSE)
 
 An iPhone and Apple Watch app (**TreadLink** on the home screen) that saves
-workouts from iFIT touchscreen treadmills (ProForm, NordicTrack) to Apple
-Health, in two ways:
+workouts from touchscreen treadmills to Apple Health, in two ways:
 
-- **Import:** workouts the [iFIT Treadmill](https://github.com/bisman-automations/ha-ifit)
+- **Import:** workouts the [Treadmill Mgmt](https://github.com/bisman-automations/ha-treadmill-mgmt)
   Home Assistant integration recorded are copied to Apple Health, with
   distance, speed, elevation gain and estimated calories. No need to have
   the phone with you on the treadmill.
@@ -21,16 +20,16 @@ Health, in two ways:
 
 The treadmill's data comes from
 [TreadLink Console](https://github.com/bisman-automations/treadlink-console),
-an app on the treadmill's console that sends iFIT's live values to Home
+an app on the treadmill's console that sends its live values to Home
 Assistant. This app only reads them: it never changes the treadmill's speed
 or incline, and never starts or stops the belt.
 
 ## Requirements
 
 - iPhone with iOS 18 or newer; Apple Watch with watchOS 11 or newer (optional).
-- The [iFIT Treadmill](https://github.com/bisman-automations/ha-ifit)
-  integration 2.0.0 or newer in Home Assistant, with TreadLink Console on
-  the treadmill (see the [integration's setup](https://github.com/bisman-automations/ha-ifit#setup)),
+- The [Treadmill Mgmt](https://github.com/bisman-automations/ha-treadmill-mgmt)
+  integration 3.0.0 or newer in Home Assistant, with TreadLink Console on
+  the treadmill (see the [integration's setup](https://github.com/bisman-automations/ha-treadmill-mgmt#setup)),
   and a long-lived access token.
 - Xcode 27 or newer (App Store Connect requires it for uploads from April 2027) and [XcodeGen](https://github.com/yonaskolb/XcodeGen) to build.
 
@@ -40,10 +39,10 @@ or incline, and never starts or stops the belt.
 brew install xcodegen
 cp Config/Local.xcconfig.example Config/Local.xcconfig   # set your team ID
 xcodegen generate
-open iFITHealth.xcodeproj
+open TreadmillHealthlink.xcodeproj
 ```
 
-Run the **iFITHealth** scheme on your iPhone; the watch app is embedded and
+Run the **TreadmillHealthlink** scheme on your iPhone; the watch app is embedded and
 installs on the paired Apple Watch.
 
 ## Setup
@@ -96,16 +95,16 @@ and starts again each week.
 
 ## How it works
 
-- `iFITHealth/`: the iPhone app. `HomeAssistantClient` calls the
-  integration's `ifit.get_sessions` action and follows its entities over
+- `TreadmillHealthlink/`: the iPhone app. `HomeAssistantClient` calls the
+  integration's `treadmill_mgmt.get_sessions` action and follows its entities over
   Home Assistant's WebSocket API.
-- `iFITHealthWatch/`: the watch app. The phone starts it with
+- `TreadmillHealthlinkWatch/`: the watch app. The phone starts it with
   `HKHealthStore.startWatchApp`; the watch's workout session is mirrored to
   the phone, which sends it the treadmill's distance.
 - `Shared/`: code both apps use (messages between them, Health types,
   calorie estimate).
 
-Every workout the app saves has the metadata key `IFitHealth` (`live` or
+Every workout the app saves has the metadata key `TreadmillHealthlink` (`live` or
 `imported`), which is how imports skip time a live workout covers.
 
 ## Releases
@@ -120,7 +119,7 @@ Every workout the app saves has the metadata key `IFitHealth` (`live` or
 
 One-time setup:
 
-- In App Store Connect, create the app for `com.bismanautomations.ifithealth`
+- In App Store Connect, create the app for `com.bismanautomations.treadmillhealthlink`
   (build and run it once from Xcode first, so both bundle IDs and the
   HealthKit capability are registered).
 - Create an App Store Connect API key (Users and Access → Integrations,
@@ -136,6 +135,5 @@ the Actions tab.
 
 ## License
 
-[GPL-3.0-or-later](LICENSE). ProForm, NordicTrack, Freemotion and iFIT are
-trademarks of iFIT Inc.; this project is not affiliated with or endorsed by
-them. Apple Health, Apple Watch and HealthKit are trademarks of Apple Inc.
+[GPL-3.0-or-later](LICENSE). Not affiliated with or endorsed by any
+treadmill maker. Apple Health, Apple Watch and HealthKit are trademarks of Apple Inc.

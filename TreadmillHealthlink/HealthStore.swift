@@ -103,7 +103,7 @@ final class HealthStore {
             HKMetadataKeyMaximumSpeed: HKQuantity(unit: HealthTypes.metersPerSecond, doubleValue: session.maxSpeedKph / 3.6),
             HKMetadataKeyElevationAscended: HKQuantity(unit: .meter(), doubleValue: session.elevationGainM),
             HealthTypes.appMetadataKey: "imported",
-            "IFitHealthTreadmill": treadmillName,
+            "TreadmillHealthlinkTreadmill": treadmillName,
         ])
         try await builder.endCollection(at: session.end)
         _ = try await builder.finishWorkout()

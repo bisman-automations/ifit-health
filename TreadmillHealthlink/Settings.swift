@@ -56,7 +56,7 @@ final class AppSettings: ObservableObject {
 
 /// Minimal Keychain storage for one string per key.
 enum Keychain {
-    private static let service = Bundle.main.bundleIdentifier ?? "com.bismanautomations.ifithealth"
+    private static let service = Bundle.main.bundleIdentifier ?? "com.bismanautomations.treadmillhealthlink"
 
     static func get(_ key: String) -> String? {
         let query: [String: Any] = [

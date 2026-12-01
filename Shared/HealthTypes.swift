@@ -22,5 +22,5 @@ enum HealthTypes {
 
     /// Metadata key on every workout this app saves (value "live" or
     /// "imported"), so imports can skip time already covered by a live one.
-    static let appMetadataKey = "IFitHealth"
+    static let appMetadataKey = "TreadmillHealthlink"
 }

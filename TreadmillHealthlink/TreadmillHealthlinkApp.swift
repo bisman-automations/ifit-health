@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct IFitHealthApp: App {
+struct TreadmillHealthlinkApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {

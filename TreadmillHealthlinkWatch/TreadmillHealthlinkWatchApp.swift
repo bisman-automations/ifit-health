@@ -12,7 +12,7 @@ final class WatchAppDelegate: NSObject, WKApplicationDelegate {
 }
 
 @main
-struct IFitHealthWatchApp: App {
+struct TreadmillHealthlinkWatchApp: App {
     @WKApplicationDelegateAdaptor private var delegate: WatchAppDelegate
 
     var body: some Scene {

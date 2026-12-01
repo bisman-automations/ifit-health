@@ -1,8 +1,8 @@
 # Treadmill Healthlink: notes for Claude and other coding agents
 
-iOS + watchOS app (repo ifit-health, bundle IDs below; SwiftUI, HealthKit)
-that saves iFIT treadmill workouts to Apple Health: imported from the iFIT
-Treadmill Home Assistant integration (bisman-automations/ha-ifit), or
+iOS + watchOS app (repo treadmill-healthlink, bundle IDs below; SwiftUI, HealthKit)
+that saves treadmill workouts to Apple Health: imported from the Treadmill
+Mgmt Home Assistant integration (bisman-automations/ha-treadmill-mgmt), or
 recorded live from the treadmill's speed (Home Assistant's WebSocket API;
 the treadmill reaches Home Assistant through the TreadLink Console app,
 bisman-automations/treadlink-console), on the Apple Watch when one is paired. Not a Home Assistant
@@ -13,24 +13,24 @@ release and commit rules below still do.
 
 - `project.yml`: XcodeGen spec (source of truth; the .xcodeproj, generated
   Info.plists and entitlements are not committed). Bundle IDs
-  `com.bismanautomations.ifithealth` and `.watchkitapp`.
-- `iFITHealth/`: iPhone app. `LiveWorkoutController` (live workouts: a feed
+  `com.bismanautomations.treadmillhealthlink` and `.watchkitapp`.
+- `TreadmillHealthlink/`: iPhone app. `LiveWorkoutController` (live workouts: a feed
   from Home Assistant, distance from speed every second, watch
   mirroring or a local HKWorkoutBuilder), `Importer` + `HealthStore`
   (import), `HomeAssistantClient`, `Settings` (token in the Keychain).
-- `iFITHealthWidgets/`: widget extension (`com.bismanautomations.ifithealth.widgets`):
+- `TreadmillHealthlinkWidgets/`: widget extension (`com.bismanautomations.treadmillhealthlink.widgets`):
   the Treadmill this week widget and the live workout's Live Activity.
 - `AppShared/`: code the app and the widget extension share
   (`TreadmillActivityAttributes`, `WeeklySummary` in the App Group
-  `group.com.bismanautomations.ifithealth`). Not compiled for the watch.
-- `iFITHealthWatch/`: watch app. `WorkoutManager` runs the HKWorkoutSession
+  `group.com.bismanautomations.treadmillhealthlink`). Not compiled for the watch.
+- `TreadmillHealthlinkWatch/`: watch app. `WorkoutManager` runs the HKWorkoutSession
   started by the phone, with distance collection off (the treadmill's
   distance arrives from the phone as `LiveMessage.telemetry`).
 - `Shared/`: compiled into both apps.
 
 ## Checks
 
-- `xcodegen generate` then build the iFITHealth scheme (CI does both on macOS).
+- `xcodegen generate` then build the TreadmillHealthlink scheme (CI does both on macOS).
 - Nothing here can be compiled on Linux; CI is the compile check.
 
 ## Conventions
@@ -38,7 +38,7 @@ release and commit rules below still do.
 - Read-only: never send anything to the treadmill or TreadLink Console.
 - Home Assistant states are in the user's units: convert the Speed sensor
   with its `unit_of_measurement` (`LiveWorkoutController.kph`).
-- The `ifit.get_sessions` response shape is a contract with ha-ifit
+- The `treadmill_mgmt.get_sessions` response shape is a contract with ha-treadmill-mgmt
   (`HATreadmill`, `HASession` decode it with snake_case conversion).
 - Every saved workout carries `HealthTypes.appMetadataKey` ("live" or
   "imported") and a sync identifier (`HealthMetadata` prefixes).

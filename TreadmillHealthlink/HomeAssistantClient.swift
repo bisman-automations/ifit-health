@@ -1,6 +1,6 @@
 import Foundation
 
-/// A treadmill as the iFIT Treadmill integration reports it.
+/// A treadmill as the Treadmill Mgmt integration reports it.
 struct HATreadmill: Decodable, Identifiable {
     /// The integration's entities, for live workouts.
     struct Entities: Decodable {
@@ -45,7 +45,7 @@ enum HomeAssistantError: LocalizedError {
         switch self {
         case .notConfigured: "Add your Home Assistant address and token in Settings."
         case .unauthorized: "Home Assistant rejected the token. Create a new long-lived access token."
-        case .integrationMissing: "The iFIT Treadmill integration isn't set up in Home Assistant (version 1.0.0 or newer)."
+        case .integrationMissing: "The Treadmill Mgmt integration isn't set up in Home Assistant (version 3.0.0 or newer)."
         case let .http(code): "Home Assistant answered with HTTP \(code)."
         case .unreachable: "Can't reach Home Assistant."
         }
@@ -66,13 +66,13 @@ struct HomeAssistantClient {
         return HomeAssistantClient(baseURL: url, token: settings.token)
     }
 
-    /// Treadmills and their recorded workouts (`ifit.get_sessions`).
+    /// Treadmills and their recorded workouts (`treadmill_mgmt.get_sessions`).
     func treadmills(since: Date? = nil, includeSamples: Bool = true) async throws -> [HATreadmill] {
         var body: [String: Any] = ["include_samples": includeSamples]
         if let since {
             body["since"] = ISO8601DateFormatter().string(from: since)
         }
-        let data = try await post("api/services/ifit/get_sessions?return_response", body: body)
+        let data = try await post("api/services/treadmill_mgmt/get_sessions?return_response", body: body)
         struct Response: Decodable {
             struct Payload: Decodable { let treadmills: [HATreadmill] }
             let serviceResponse: Payload
@@ -199,7 +199,7 @@ struct HomeAssistantClient {
         switch status {
         case 200..<300: return data
         case 401, 403: throw HomeAssistantError.unauthorized
-        case 400 where path.contains("ifit/"), 404: throw HomeAssistantError.integrationMissing
+        case 400 where path.contains("treadmill_mgmt/"), 404: throw HomeAssistantError.integrationMissing
         default: throw HomeAssistantError.http(status)
         }
     }

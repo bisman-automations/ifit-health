@@ -30,7 +30,7 @@ jobs:
       - name: Build (iOS Simulator, with the embedded watch app)
         run: |
           xcodebuild build \
-            -project iFITHealth.xcodeproj \
-            -scheme iFITHealth \
+            -project TreadmillHealthlink.xcodeproj \
+            -scheme TreadmillHealthlink \
             -destination 'generic/platform=iOS Simulator' \
             CODE_SIGNING_ALLOWED=NO

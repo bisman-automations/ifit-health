@@ -41,12 +41,12 @@ xcuserdata/
 DerivedData/
 .build/
 .swiftpm/
-iFITHealth/Info.plist
-iFITHealth/iFITHealth.entitlements
-iFITHealthWatch/Info.plist
-iFITHealthWatch/iFITHealthWatch.entitlements
-iFITHealthWidgets/Info.plist
-iFITHealthWidgets/iFITHealthWidgets.entitlements
+TreadmillHealthlink/Info.plist
+TreadmillHealthlink/TreadmillHealthlink.entitlements
+TreadmillHealthlinkWatch/Info.plist
+TreadmillHealthlinkWatch/TreadmillHealthlinkWatch.entitlements
+TreadmillHealthlinkWidgets/Info.plist
+TreadmillHealthlinkWidgets/TreadmillHealthlinkWidgets.entitlements
 
 # Your signing team
 Config/Local.xcconfig

@@ -3,7 +3,7 @@ import Foundation
 /// This week's treadmill totals, written by the app after every sync and
 /// read by the widget. Kept in the shared App Group.
 struct WeeklySummary: Codable, Equatable {
-    static let appGroup = "group.com.bismanautomations.ifithealth"
+    static let appGroup = "group.com.bismanautomations.treadmillhealthlink"
     private static let key = "weeklySummary"
 
     var weekStart: Date

@@ -14,7 +14,7 @@ struct RecordedWorkout: Identifiable {
 @MainActor
 final class Importer: ObservableObject {
     static let shared = Importer()
-    static let backgroundTaskID = "com.bismanautomations.ifithealth.import"
+    static let backgroundTaskID = "com.bismanautomations.treadmillhealthlink.import"
 
     @Published private(set) var isImporting = false
     @Published private(set) var lastMessage: String?

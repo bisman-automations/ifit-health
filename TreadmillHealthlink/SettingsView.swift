@@ -26,7 +26,7 @@ struct SettingsView: View {
                 } footer: {
                     VStack(alignment: .leading, spacing: 6) {
                         if let testResult { Text(testResult) }
-                        Text("Needs the iFIT Treadmill integration. Create a token on your Home Assistant profile page, under Security.")
+                        Text("Needs the Treadmill Mgmt integration. Create a token on your Home Assistant profile page, under Security.")
                     }
                 }
 
@@ -47,7 +47,7 @@ struct SettingsView: View {
             let client = try HomeAssistantClient.fromSettings(settings)
             let treadmills = try await client.treadmills(includeSamples: false)
             testResult = treadmills.isEmpty
-                ? "Connected, but no iFIT treadmill is set up in Home Assistant."
+                ? "Connected, but no treadmill is set up in Home Assistant."
                 : "Connected: " + treadmills.map(\.name).joined(separator: ", ") + "."
         } catch {
             testResult = error.localizedDescription

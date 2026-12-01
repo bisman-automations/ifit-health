@@ -1,6 +1,6 @@
 # Generate the Xcode project with XcodeGen: `xcodegen generate`.
 # The .xcodeproj is not committed; this file is the source of truth.
-name: iFITHealth
+name: TreadmillHealthlink
 options:
   bundleIdPrefix: com.bismanautomations
   deploymentTarget:
@@ -13,28 +13,28 @@ configFiles:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.2.0"
+    MARKETING_VERSION: "0.3.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
-  iFITHealth:
+  TreadmillHealthlink:
     type: application
     platform: iOS
     sources:
-      - iFITHealth
+      - TreadmillHealthlink
       - Shared
       - AppShared
     dependencies:
-      - target: iFITHealthWatch
-      - target: iFITHealthWidgets
+      - target: TreadmillHealthlinkWatch
+      - target: TreadmillHealthlinkWidgets
     entitlements:
-      path: iFITHealth/iFITHealth.entitlements
+      path: TreadmillHealthlink/TreadmillHealthlink.entitlements
       properties:
         com.apple.developer.healthkit: true
         com.apple.developer.healthkit.access: []
         # Shared with the widget (this week's totals).
-        com.apple.security.application-groups: [group.com.bismanautomations.ifithealth]
+        com.apple.security.application-groups: [group.com.bismanautomations.treadmillhealthlink]
     info:
-      path: iFITHealth/Info.plist
+      path: TreadmillHealthlink/Info.plist
       properties:
         CFBundleDisplayName: TreadLink
         CFBundleShortVersionString: $(MARKETING_VERSION)
@@ -50,25 +50,25 @@ targets:
           NSAllowsLocalNetworking: true
         UIBackgroundModes: [fetch]
         NSSupportsLiveActivities: true
-        BGTaskSchedulerPermittedIdentifiers: [com.bismanautomations.ifithealth.import]
+        BGTaskSchedulerPermittedIdentifiers: [com.bismanautomations.treadmillhealthlink.import]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.bismanautomations.ifithealth
+        PRODUCT_BUNDLE_IDENTIFIER: com.bismanautomations.treadmillhealthlink
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1"
     scheme: {}
-  iFITHealthWidgets:
+  TreadmillHealthlinkWidgets:
     type: app-extension
     platform: iOS
     sources:
-      - iFITHealthWidgets
+      - TreadmillHealthlinkWidgets
       - AppShared
     entitlements:
-      path: iFITHealthWidgets/iFITHealthWidgets.entitlements
+      path: TreadmillHealthlinkWidgets/TreadmillHealthlinkWidgets.entitlements
       properties:
-        com.apple.security.application-groups: [group.com.bismanautomations.ifithealth]
+        com.apple.security.application-groups: [group.com.bismanautomations.treadmillhealthlink]
     info:
-      path: iFITHealthWidgets/Info.plist
+      path: TreadmillHealthlinkWidgets/Info.plist
       properties:
         CFBundleDisplayName: TreadLink
         CFBundleShortVersionString: $(MARKETING_VERSION)
@@ -77,33 +77,33 @@ targets:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.bismanautomations.ifithealth.widgets
+        PRODUCT_BUNDLE_IDENTIFIER: com.bismanautomations.treadmillhealthlink.widgets
         TARGETED_DEVICE_FAMILY: "1"
-  iFITHealthWatch:
+  TreadmillHealthlinkWatch:
     type: application
     platform: watchOS
     sources:
-      - iFITHealthWatch
+      - TreadmillHealthlinkWatch
       - Shared
     entitlements:
-      path: iFITHealthWatch/iFITHealthWatch.entitlements
+      path: TreadmillHealthlinkWatch/TreadmillHealthlinkWatch.entitlements
       properties:
         com.apple.developer.healthkit: true
         com.apple.developer.healthkit.access: []
     info:
-      path: iFITHealthWatch/Info.plist
+      path: TreadmillHealthlinkWatch/Info.plist
       properties:
         CFBundleDisplayName: TreadLink
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
         WKApplication: true
-        WKCompanionAppBundleIdentifier: com.bismanautomations.ifithealth
+        WKCompanionAppBundleIdentifier: com.bismanautomations.treadmillhealthlink
         WKBackgroundModes: [workout-processing]
         NSHealthShareUsageDescription: Treadmill Healthlink reads your heart rate and calories during treadmill workouts.
         NSHealthUpdateUsageDescription: Treadmill Healthlink saves your treadmill workouts to Apple Health.
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.bismanautomations.ifithealth.watchkitapp
+        PRODUCT_BUNDLE_IDENTIFIER: com.bismanautomations.treadmillhealthlink.watchkitapp
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     scheme: {}

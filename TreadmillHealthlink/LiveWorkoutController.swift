@@ -3,7 +3,7 @@ import HealthKit
 
 /// Runs a live treadmill workout from the iPhone.
 ///
-/// Speed and incline come from the iFIT Treadmill integration's entities,
+/// Speed and incline come from the Treadmill Mgmt integration's entities,
 /// over Home Assistant's WebSocket API (the treadmill sends them to Home
 /// Assistant with the TreadLink Console app); distance is worked out here
 /// from the speed, every second.
@@ -419,7 +419,7 @@ enum LiveError: LocalizedError {
         case .homeAssistantNotReceiving:
             "Home Assistant isn't receiving data from the treadmill. Check it's on and the TreadLink Console app on the treadmill shows it's sending."
         case .noTreadmillInHomeAssistant:
-            "No treadmill is set up in the iFIT Treadmill integration."
+            "No treadmill is set up in the Treadmill Mgmt integration."
         }
     }
 }
