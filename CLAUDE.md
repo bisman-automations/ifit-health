@@ -45,7 +45,10 @@ release and commit rules below still do.
 - Version: `MARKETING_VERSION` in `project.yml`, with a matching
   `## [X.Y.Z] - YYYY-MM-DD` section in `CHANGELOG.md` in the same
   `Release X.Y.Z` commit. GitHub release notes are just that section plus a
-  Full Changelog link.
+  Full Changelog link. `draft-release.yml` keeps the draft up to date on
+  every push to `main`; publishing it runs `testflight.yml`, which archives
+  and uploads to App Store Connect (API key secrets, cloud signing, build
+  number from the run number). Never commit keys, certificates or profiles.
 - Author commits as `Donavan Becker <donavan.becker@icloud.com>`; credit an
   AI assistant only with a `Co-Authored-By:` trailer.
 - Ask Donavan before every push; never force-push, rewrite history, or

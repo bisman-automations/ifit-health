@@ -99,6 +99,32 @@ A workout Home Assistant recorded during that time is not imported again.
 Every workout the app saves has the metadata key `IFitHealth` (`live` or
 `imported`), which is how imports skip time a live workout covers.
 
+## Releases
+
+1. Every push to `main` refreshes a draft GitHub release for the version
+   in `project.yml` (`MARKETING_VERSION`), with that version's CHANGELOG
+   section as the notes.
+2. Publishing the draft runs **TestFlight**: a macOS runner archives the
+   app (with the watch app), signs it with Apple's cloud signing and uploads
+   it to App Store Connect. It appears in TestFlight a few minutes later.
+   Build numbers are set automatically.
+
+One-time setup:
+
+- In App Store Connect, create the app for `com.bismanautomations.ifithealth`
+  (build and run it once from Xcode first, so both bundle IDs and the
+  HealthKit capability are registered).
+- Create an App Store Connect API key (Users and Access → Integrations,
+  App Manager role) and download the `.p8` file.
+- Add these repository secrets:
+  - `ASC_KEY_P8_BASE64`: `base64 -i AuthKey_<KEY ID>.p8`
+  - `ASC_KEY_ID`: the key's ID
+  - `ASC_ISSUER_ID`: the issuer ID shown above the keys
+  - `APPLE_TEAM_ID`: your team ID
+
+To upload a build without a new release, run **TestFlight** by hand from
+the Actions tab.
+
 ## License
 
 [GPL-3.0-or-later](LICENSE). ProForm, NordicTrack, Freemotion and iFIT are
