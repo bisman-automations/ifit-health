@@ -13,7 +13,7 @@ configFiles:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.3.0"
+    MARKETING_VERSION: "0.4.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
   TreadmillHealthlink:
@@ -45,7 +45,8 @@ targets:
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSHealthShareUsageDescription: Treadmill Healthlink reads your weight to estimate calories, and your workouts so it doesn't save a treadmill workout twice.
         NSHealthUpdateUsageDescription: Treadmill Healthlink saves your treadmill workouts, with distance, speed and calories, to Apple Health.
-        NSLocalNetworkUsageDescription: Treadmill Healthlink connects to your Home Assistant on your home network.
+        NSLocalNetworkUsageDescription: Treadmill Healthlink finds and connects to your Home Assistant on your home network.
+        NSBonjourServices: [_home-assistant._tcp]
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         UIBackgroundModes: [fetch]

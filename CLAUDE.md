@@ -17,7 +17,11 @@ release and commit rules below still do.
 - `TreadmillHealthlink/`: iPhone app. `LiveWorkoutController` (live workouts: a feed
   from Home Assistant, distance from speed every second, watch
   mirroring or a local HKWorkoutBuilder), `Importer` + `HealthStore`
-  (import), `HomeAssistantClient`, `Settings` (token in the Keychain).
+  (import), `HomeAssistantClient`, `Settings` (sign-in tokens or a
+  long-lived token, in the Keychain), `HomeAssistantAuth` (Home
+  Assistant's OAuth login; client ID is the GitHub Pages page
+  `docs/index.html`, which must keep its `redirect_uri` link to
+  `treadlink://auth-callback`), `HomeAssistantDiscovery` (Bonjour).
 - `TreadmillHealthlinkWidgets/`: widget extension (`com.bismanautomations.treadmillhealthlink.widgets`):
   the Treadmill this week widget and the live workout's Live Activity.
 - `AppShared/`: code the app and the widget extension share

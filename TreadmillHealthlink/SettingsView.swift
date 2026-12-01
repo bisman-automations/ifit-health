@@ -1,33 +1,21 @@
+import AuthenticationServices
 import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var settings: AppSettings
-    @State private var testResult: String?
-    @State private var testing = false
+    @Environment(\.webAuthenticationSession) private var webAuthenticationSession
+    @StateObject private var discovery = HomeAssistantDiscovery()
+    @State private var message: String?
+    @State private var working = false
+    @State private var showTokenEntry = false
 
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    TextField("http://homeassistant.local:8123", text: $settings.baseURL)
-                        .textContentType(.URL)
-                        .keyboardType(.URL)
-                        .textInputAutocapitalization(.never)
-                        .autocorrectionDisabled()
-                    SecureField("Long-lived access token", text: $settings.token)
-                    Button {
-                        Task { await test() }
-                    } label: {
-                        if testing { ProgressView() } else { Text("Test connection") }
-                    }
-                    .disabled(!settings.isHomeAssistantConfigured || testing)
-                } header: {
-                    Text("Home Assistant")
-                } footer: {
-                    VStack(alignment: .leading, spacing: 6) {
-                        if let testResult { Text(testResult) }
-                        Text("Needs the Treadmill Mgmt integration. Create a token on your Home Assistant profile page, under Security.")
-                    }
+                if settings.isSignedIn {
+                    signedInSection
+                } else {
+                    signInSection
                 }
 
                 Section("Apple Health") {
@@ -37,20 +25,145 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Settings")
+            .onAppear { if !settings.isSignedIn { discovery.start() } }
+            .onDisappear { discovery.stop() }
+        }
+    }
+
+    // MARK: - Signed in
+
+    private var signedInSection: some View {
+        Section {
+            LabeledContent("Home Assistant", value: settings.homeAssistantURL?.host() ?? settings.baseURL)
+            Button {
+                Task { await test() }
+            } label: {
+                if working { ProgressView() } else { Text("Test connection") }
+            }
+            .disabled(working)
+            Button("Sign out", role: .destructive) {
+                Task {
+                    await settings.signOut()
+                    message = nil
+                    discovery.start()
+                }
+            }
+        } header: {
+            Text("Home Assistant")
+        } footer: {
+            if let message { Text(message) }
+        }
+    }
+
+    // MARK: - Not signed in
+
+    private var signInSection: some View {
+        Group {
+            Section {
+                ForEach(discovery.servers) { server in
+                    Button {
+                        settings.baseURL = server.url
+                    } label: {
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(server.name)
+                                Text(server.url).font(.caption).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            if settings.homeAssistantURL?.absoluteString == server.url {
+                                Image(systemName: "checkmark").foregroundStyle(.tint)
+                            }
+                        }
+                    }
+                    .foregroundStyle(.primary)
+                }
+                if discovery.servers.isEmpty {
+                    HStack {
+                        ProgressView()
+                        Text("Looking for Home Assistant on this network…")
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                TextField("Or its address, e.g. http://homeassistant.local:8123", text: $settings.baseURL)
+                    .textContentType(.URL)
+                    .keyboardType(.URL)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                Button {
+                    Task { await signIn() }
+                } label: {
+                    if working { ProgressView() } else { Text("Sign in with Home Assistant") }
+                }
+                .disabled(settings.homeAssistantURL == nil || working)
+            } header: {
+                Text("Home Assistant")
+            } footer: {
+                VStack(alignment: .leading, spacing: 6) {
+                    if let message { Text(message) }
+                    Text("Needs the Treadmill Mgmt integration. You sign in on your own Home Assistant's login page; your password never goes to this app.")
+                }
+            }
+
+            Section {
+                DisclosureGroup("Use an access token instead", isExpanded: $showTokenEntry) {
+                    SecureField("Long-lived access token", text: $settings.token)
+                    Button {
+                        Task { await test() }
+                    } label: {
+                        if working { ProgressView() } else { Text("Test connection") }
+                    }
+                    .disabled(!settings.isHomeAssistantConfigured || working)
+                }
+            } footer: {
+                if showTokenEntry {
+                    Text("Create one on your Home Assistant profile page, under Security.")
+                }
+            }
+        }
+    }
+
+    // MARK: - Actions
+
+    private func signIn() async {
+        guard let base = settings.homeAssistantURL else {
+            message = HomeAssistantAuth.AuthError.badAddress.localizedDescription
+            return
+        }
+        working = true
+        defer { working = false }
+        let state = UUID().uuidString
+        do {
+            guard let url = HomeAssistantAuth.authorizeURL(base: base, state: state) else {
+                throw HomeAssistantAuth.AuthError.badAddress
+            }
+            let callback = try await webAuthenticationSession.authenticate(
+                using: url,
+                callbackURLScheme: HomeAssistantAuth.callbackScheme,
+                preferredBrowserSession: .ephemeral
+            )
+            let code = try HomeAssistantAuth.code(from: callback, state: state)
+            let tokens = try await HomeAssistantAuth.exchange(code: code, base: base)
+            settings.signedIn(to: base, with: tokens)
+            discovery.stop()
+            await test()
+        } catch let error as ASWebAuthenticationSessionError where error.code == .canceledLogin {
+            message = nil
+        } catch {
+            message = error.localizedDescription
         }
     }
 
     private func test() async {
-        testing = true
-        defer { testing = false }
+        working = true
+        defer { working = false }
         do {
-            let client = try HomeAssistantClient.fromSettings(settings)
+            let client = try await HomeAssistantClient.fromSettings(settings)
             let treadmills = try await client.treadmills(includeSamples: false)
-            testResult = treadmills.isEmpty
+            message = treadmills.isEmpty
                 ? "Connected, but no treadmill is set up in Home Assistant."
                 : "Connected: " + treadmills.map(\.name).joined(separator: ", ") + "."
         } catch {
-            testResult = error.localizedDescription
+            message = error.localizedDescription
         }
     }
 }

@@ -13,10 +13,17 @@ final class AppSettings: ObservableObject {
         didSet { defaults.set(baseURL, forKey: "baseURL") }
     }
 
-    /// Long-lived access token, kept in the Keychain.
+    /// Long-lived access token, kept in the Keychain. Only used when the
+    /// app isn't signed in with Home Assistant's login.
     @Published var token: String {
         didSet { Keychain.set(token, for: "haToken") }
     }
+
+    /// Signed in with Home Assistant's login ("Sign in with Home Assistant").
+    @Published private(set) var isSignedIn: Bool
+    private var accessToken: String?
+    private var accessExpiry: Date?
+    private var refreshing: Task<HomeAssistantAuth.Tokens, Error>?
 
     /// Walk or run for live workouts.
     @Published var liveKind: WorkoutKind {
@@ -38,6 +45,7 @@ final class AppSettings: ObservableObject {
     private init() {
         baseURL = defaults.string(forKey: "baseURL") ?? ""
         token = Keychain.get("haToken") ?? ""
+        isSignedIn = Keychain.get("haRefreshToken") != nil
         liveKind = WorkoutKind(rawValue: defaults.string(forKey: "liveKind") ?? "") ?? .walk
         useWatch = defaults.object(forKey: "useWatch") as? Bool ?? true
         lastImport = defaults.object(forKey: "lastImport") as? Date
@@ -46,7 +54,61 @@ final class AppSettings: ObservableObject {
     }
 
     var isHomeAssistantConfigured: Bool {
-        URL(string: baseURL)?.host != nil && !token.isEmpty
+        homeAssistantURL != nil && (isSignedIn || !token.isEmpty)
+    }
+
+    var homeAssistantURL: URL? {
+        HomeAssistantAuth.normalize(baseURL)
+    }
+
+    /// Keep a new sign-in: the address it was made with and its tokens.
+    func signedIn(to url: URL, with tokens: HomeAssistantAuth.Tokens) {
+        baseURL = url.absoluteString
+        if let refresh = tokens.refreshToken { Keychain.set(refresh, for: "haRefreshToken") }
+        accessToken = tokens.accessToken
+        accessExpiry = Date().addingTimeInterval(tokens.expiresIn)
+        token = ""
+        isSignedIn = true
+    }
+
+    /// Forget the sign-in, and end it in Home Assistant too.
+    func signOut() async {
+        let refresh = Keychain.get("haRefreshToken")
+        Keychain.set("", for: "haRefreshToken")
+        accessToken = nil
+        accessExpiry = nil
+        isSignedIn = false
+        if let refresh, let url = homeAssistantURL {
+            await HomeAssistantAuth.revoke(refresh, base: url)
+        }
+    }
+
+    /// A token for the next request: the long-lived token, or a fresh
+    /// access token from the sign-in (renewed a minute before it expires).
+    func currentToken() async throws -> String {
+        guard isSignedIn else { return token }
+        if let accessToken, let accessExpiry, accessExpiry.timeIntervalSinceNow > 60 {
+            return accessToken
+        }
+        if let refreshing { return try await refreshing.value.accessToken }
+        guard let refresh = Keychain.get("haRefreshToken"), let url = homeAssistantURL else {
+            isSignedIn = false
+            throw HomeAssistantAuth.AuthError.signedOut
+        }
+        // One renewal at a time; requests that need it meanwhile wait for it.
+        let task = Task { try await HomeAssistantAuth.refresh(refresh, base: url) }
+        refreshing = task
+        defer { refreshing = nil }
+        do {
+            let tokens = try await task.value
+            accessToken = tokens.accessToken
+            accessExpiry = Date().addingTimeInterval(tokens.expiresIn)
+            return tokens.accessToken
+        } catch HomeAssistantAuth.AuthError.signedOut {
+            Keychain.set("", for: "haRefreshToken")
+            isSignedIn = false
+            throw HomeAssistantAuth.AuthError.signedOut
+        }
     }
 
     func markImported(at date: Date) {

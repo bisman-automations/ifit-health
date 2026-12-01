@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-01
+
+### Added
+
+- Easier setup: the app finds Home Assistant on your network, and **Sign in with Home Assistant** opens your own Home Assistant's login page, like the Home Assistant Companion app. No access token to create or paste; the app renews its login by itself, and **Sign out** ends it in Home Assistant too. A long-lived access token still works under "Use an access token instead".
+
 ## [0.3.0] - 2026-12-01
 
 ### Changed
@@ -51,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Live workouts that follow the treadmill's speed and incline through Home Assistant, in whichever unit its Speed sensor uses, recorded on the Apple Watch for heart rate and calories when one is paired.
 - Workouts covered by a live workout are not imported again.
 
+[0.4.0]: https://github.com/bisman-automations/treadmill-healthlink/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/bisman-automations/treadmill-healthlink/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/bisman-automations/treadmill-healthlink/compare/v0.1.3...v0.2.0
 [0.1.3]: https://github.com/bisman-automations/treadmill-healthlink/compare/v0.1.2...v0.1.3

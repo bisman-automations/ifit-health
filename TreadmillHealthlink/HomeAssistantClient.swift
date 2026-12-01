@@ -44,7 +44,7 @@ enum HomeAssistantError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .notConfigured: "Add your Home Assistant address and token in Settings."
-        case .unauthorized: "Home Assistant rejected the token. Create a new long-lived access token."
+        case .unauthorized: "Home Assistant rejected the app's login. Sign in again in Settings."
         case .integrationMissing: "The Treadmill Mgmt integration isn't set up in Home Assistant (version 3.0.0 or newer)."
         case let .http(code): "Home Assistant answered with HTTP \(code)."
         case .unreachable: "Can't reach Home Assistant."
@@ -52,18 +52,17 @@ enum HomeAssistantError: LocalizedError {
     }
 }
 
-/// Talks to Home Assistant's REST API with a long-lived access token.
+/// Talks to Home Assistant's REST API with an access token.
 struct HomeAssistantClient {
     let baseURL: URL
     let token: String
 
     @MainActor
-    static func fromSettings(_ settings: AppSettings? = nil) throws -> HomeAssistantClient {
+    static func fromSettings(_ settings: AppSettings? = nil) async throws -> HomeAssistantClient {
         let settings = settings ?? AppSettings.shared
-        guard settings.isHomeAssistantConfigured,
-              let url = URL(string: settings.baseURL.trimmingCharacters(in: .whitespaces))
+        guard settings.isHomeAssistantConfigured, let url = settings.homeAssistantURL
         else { throw HomeAssistantError.notConfigured }
-        return HomeAssistantClient(baseURL: url, token: settings.token)
+        return HomeAssistantClient(baseURL: url, token: try await settings.currentToken())
     }
 
     /// Treadmills and their recorded workouts (`treadmill_mgmt.get_sessions`).

@@ -84,7 +84,7 @@ final class LiveWorkoutController: NSObject, ObservableObject {
         do {
             try await health.requestAuthorization()
             phase = .preparing("Waiting for the treadmill…")
-            try startFeed()
+            try await startFeed()
             try await waitForFirstReading()
 
             if settings.useWatch, await startOnWatch() {
@@ -105,8 +105,8 @@ final class LiveWorkoutController: NSObject, ObservableObject {
 
     private enum Feed { case speed, incline, heartRate }
 
-    private func startFeed() throws {
-        let client = try HomeAssistantClient.fromSettings(settings)
+    private func startFeed() async throws {
+        let client = try await HomeAssistantClient.fromSettings(settings)
         feedTask = Task { [weak self] in
             await self?.followHomeAssistant(client)
         }

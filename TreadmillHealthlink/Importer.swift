@@ -81,7 +81,7 @@ final class Importer: ObservableObject {
     }
 
     private func sync() async throws -> SyncResult {
-        let client = try HomeAssistantClient.fromSettings(settings)
+        let client = try await HomeAssistantClient.fromSettings(settings)
         try await health.requestAuthorization()
         let started = Date()
 

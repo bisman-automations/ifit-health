@@ -30,7 +30,7 @@ or incline, and never starts or stops the belt.
 - The [Treadmill Mgmt](https://github.com/bisman-automations/ha-treadmill-mgmt)
   integration 3.0.0 or newer in Home Assistant, with TreadLink Console on
   the treadmill (see the [integration's setup](https://github.com/bisman-automations/ha-treadmill-mgmt#setup)),
-  and a long-lived access token.
+  and an account on it to sign in with.
 - Xcode 27 or newer (App Store Connect requires it for uploads from April 2027) and [XcodeGen](https://github.com/yonaskolb/XcodeGen) to build.
 
 ## Building
@@ -47,11 +47,21 @@ installs on the paired Apple Watch.
 
 ## Setup
 
-1. **Settings → Home Assistant:** your Home Assistant address (for example
-   `http://homeassistant.local:8123`) and a long-lived access token (your
-   Home Assistant profile → Security → Long-lived access tokens). Use
-   **Test connection** to check it.
+1. **Settings → Home Assistant:** tap your Home Assistant in the list (the
+   app finds it on your home network), or type its address, then tap
+   **Sign in with Home Assistant** and log in on your Home Assistant's own
+   login page. The app then checks the connection and lists your treadmills.
 2. Allow access to Health when asked.
+
+The app keeps itself signed in. To end its access, tap **Sign out**, or
+remove "Treadmill Healthlink" under Refresh tokens on your Home Assistant
+profile's Security tab. If you'd rather use a long-lived access token,
+open **Use an access token instead**.
+
+Sign-in uses Home Assistant's standard login for apps: the page at
+<https://bisman-automations.github.io/treadmill-healthlink/>
+(`docs/index.html`) tells Home Assistant it may return the login to the
+app. Your Home Assistant has to reach that page once, when you sign in.
 
 ## Using it
 
