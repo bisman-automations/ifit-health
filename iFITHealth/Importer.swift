@@ -1,5 +1,6 @@
 import BackgroundTasks
 import Foundation
+import WidgetKit
 
 /// A workout Home Assistant recorded, and on which treadmill.
 struct RecordedWorkout: Identifiable {
@@ -55,6 +56,14 @@ final class Importer: ObservableObject {
         }
     }
 
+    /// This week's totals for the home screen widget.
+    private func updateWidget() {
+        WeeklySummary.make(starts: recent.map {
+            (start: $0.session.start, distanceKm: $0.session.distanceKm, durationS: $0.session.durationS)
+        }).save()
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
     private func message(for result: SyncResult) -> String {
         var parts: [String] = []
         if result.saved > 0 {
@@ -82,6 +91,7 @@ final class Importer: ObservableObject {
         recent = treadmills
             .flatMap { t in t.sessions.map { RecordedWorkout(treadmill: t.name, session: $0) } }
             .sorted { $0.session.start > $1.session.start }
+        updateWidget()
 
         // 2. What Apple Health already has.
         progress = "Checking Apple Health…"

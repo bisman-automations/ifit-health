@@ -45,6 +45,8 @@ iFITHealth/Info.plist
 iFITHealth/iFITHealth.entitlements
 iFITHealthWatch/Info.plist
 iFITHealthWatch/iFITHealthWatch.entitlements
+iFITHealthWidgets/Info.plist
+iFITHealthWidgets/iFITHealthWidgets.entitlements
 
 # Your signing team
 Config/Local.xcconfig

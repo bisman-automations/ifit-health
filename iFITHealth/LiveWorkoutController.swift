@@ -38,6 +38,7 @@ final class LiveWorkoutController: NSObject, ObservableObject {
 
     private let health = HealthStore.shared
     private let settings = AppSettings.shared
+    private let liveActivity = TreadmillLiveActivity()
 
     private var kind: WorkoutKind = .walk
     private var feedTask: Task<Void, Never>?
@@ -94,6 +95,7 @@ final class LiveWorkoutController: NSObject, ObservableObject {
             startDate = Date()
             lastTick = startDate
             phase = .running
+            liveActivity.start(kind: kind.title, startDate: startDate ?? Date(), state: activityState())
             startTicking()
         } catch {
             stopFeed()
@@ -261,6 +263,7 @@ final class LiveWorkoutController: NSObject, ObservableObject {
         }
         distanceKm += step
         maxSpeedKph = max(maxSpeedKph, speedKph)
+        liveActivity.update(activityState())
 
         if let mirrored {
             let message = LiveMessage.telemetry(
@@ -352,7 +355,22 @@ final class LiveWorkoutController: NSObject, ObservableObject {
         self.builder = nil
     }
 
+    private func activityState(finished: Bool = false) -> TreadmillActivityAttributes.ContentState {
+        TreadmillActivityAttributes.ContentState(
+            speedKph: finished ? 0 : speedKph,
+            distanceKm: distanceKm,
+            inclinePercent: inclinePercent,
+            heartRate: heartRate,
+            finished: finished
+        )
+    }
+
     private func finishUp(message: String) {
+        if case .failed = phase {
+            liveActivity.end(nil)
+        } else {
+            liveActivity.end(activityState(finished: true))
+        }
         stopFeed()
         mirrored = nil
         builder = nil

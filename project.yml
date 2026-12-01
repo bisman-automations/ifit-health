@@ -13,7 +13,7 @@ configFiles:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1.3"
+    MARKETING_VERSION: "0.2.0"
     CURRENT_PROJECT_VERSION: "1"
 targets:
   iFITHealth:
@@ -22,13 +22,17 @@ targets:
     sources:
       - iFITHealth
       - Shared
+      - AppShared
     dependencies:
       - target: iFITHealthWatch
+      - target: iFITHealthWidgets
     entitlements:
       path: iFITHealth/iFITHealth.entitlements
       properties:
         com.apple.developer.healthkit: true
         com.apple.developer.healthkit.access: []
+        # Shared with the widget (this week's totals).
+        com.apple.security.application-groups: [group.com.bismanautomations.ifithealth]
     info:
       path: iFITHealth/Info.plist
       properties:
@@ -45,6 +49,7 @@ targets:
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         UIBackgroundModes: [fetch]
+        NSSupportsLiveActivities: true
         BGTaskSchedulerPermittedIdentifiers: [com.bismanautomations.ifithealth.import]
     settings:
       base:
@@ -52,6 +57,28 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         TARGETED_DEVICE_FAMILY: "1"
     scheme: {}
+  iFITHealthWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - iFITHealthWidgets
+      - AppShared
+    entitlements:
+      path: iFITHealthWidgets/iFITHealthWidgets.entitlements
+      properties:
+        com.apple.security.application-groups: [group.com.bismanautomations.ifithealth]
+    info:
+      path: iFITHealthWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: TreadLink
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.bismanautomations.ifithealth.widgets
+        TARGETED_DEVICE_FAMILY: "1"
   iFITHealthWatch:
     type: application
     platform: watchOS

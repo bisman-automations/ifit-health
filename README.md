@@ -85,6 +85,15 @@ on the phone or the watch to save it.
 
 A workout Home Assistant recorded during that time is not imported again.
 
+While it runs, a **Live Activity** shows distance, speed, incline, heart
+rate and time on the Lock Screen and in the Dynamic Island.
+
+### Widget
+
+Add **Treadmill this week** to the Home Screen or Lock Screen for this
+week's distance, number of workouts and time. It updates after every sync
+and starts again each week.
+
 ## How it works
 
 - `iFITHealth/`: the iPhone app. `HomeAssistantClient` calls the

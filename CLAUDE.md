@@ -18,6 +18,11 @@ release and commit rules below still do.
   from Home Assistant, distance from speed every second, watch
   mirroring or a local HKWorkoutBuilder), `Importer` + `HealthStore`
   (import), `HomeAssistantClient`, `Settings` (token in the Keychain).
+- `iFITHealthWidgets/`: widget extension (`com.bismanautomations.ifithealth.widgets`):
+  the Treadmill this week widget and the live workout's Live Activity.
+- `AppShared/`: code the app and the widget extension share
+  (`TreadmillActivityAttributes`, `WeeklySummary` in the App Group
+  `group.com.bismanautomations.ifithealth`). Not compiled for the watch.
 - `iFITHealthWatch/`: watch app. `WorkoutManager` runs the HKWorkoutSession
   started by the phone, with distance collection off (the treadmill's
   distance arrives from the phone as `LiveMessage.telemetry`).
