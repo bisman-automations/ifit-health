@@ -5,7 +5,7 @@ import AppIntents
 struct ImportWorkoutsIntent: AppIntent {
     static let title: LocalizedStringResource = "Import Treadmill Workouts"
     static let description = IntentDescription(
-        "Saves workouts that Home Assistant recorded on your treadmill to Apple Health."
+        "Saves workouts that Home Assistant recorded on your treadmill to the Health app."
     )
 
     @MainActor
