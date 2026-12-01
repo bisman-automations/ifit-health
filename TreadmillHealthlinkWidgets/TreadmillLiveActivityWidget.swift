@@ -14,13 +14,13 @@ struct TreadmillLiveActivityWidget: Widget {
                 DynamicIslandExpandedRegion(.leading) {
                     VStack(alignment: .leading) {
                         Text("Speed").font(.caption2).foregroundStyle(.secondary)
-                        Text(formattedSpeed(context.state.speedKph)).font(.headline)
+                        Text(Units.speed(context.state.speedKph)).font(.headline)
                     }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     VStack(alignment: .trailing) {
                         Text("Distance").font(.caption2).foregroundStyle(.secondary)
-                        Text(formattedDistance(context.state.distanceKm)).font(.headline)
+                        Text(Units.distance(context.state.distanceKm)).font(.headline)
                     }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
@@ -35,7 +35,7 @@ struct TreadmillLiveActivityWidget: Widget {
             } compactLeading: {
                 Image(systemName: "figure.run.treadmill").foregroundStyle(.green)
             } compactTrailing: {
-                Text(formattedDistance(context.state.distanceKm, digits: 1))
+                Text(Units.distance(context.state.distanceKm, digits: 1))
                     .monospacedDigit()
             } minimal: {
                 Image(systemName: "figure.run.treadmill").foregroundStyle(.green)
@@ -71,9 +71,9 @@ private struct LockScreenView: View {
                     .multilineTextAlignment(.trailing)
             }
             HStack(alignment: .firstTextBaseline) {
-                metric("Distance", formattedDistance(context.state.distanceKm))
+                metric("Distance", Units.distance(context.state.distanceKm))
                 Spacer()
-                metric("Speed", formattedSpeed(context.state.speedKph))
+                metric("Speed", Units.speed(context.state.speedKph))
                 if let incline = context.state.inclinePercent {
                     Spacer()
                     metric("Incline", incline.formatted(.number.precision(.fractionLength(1))) + " %")

@@ -57,8 +57,7 @@ struct WorkoutsView: View {
             Text(session.start.formatted(date: .abbreviated, time: .shortened))
                 .font(.headline)
             HStack {
-                Text(Measurement(value: session.distanceKm, unit: UnitLength.kilometers)
-                    .formatted(.measurement(width: .abbreviated, usage: .road, numberFormatStyle: .number.precision(.fractionLength(2)))))
+                Text(Units.distance(session.distanceKm))
                 Text("·")
                 Text(Duration.seconds(session.durationS).formatted(.time(pattern: .hourMinuteSecond)))
                 if importer.inHealth.contains(session.id) {

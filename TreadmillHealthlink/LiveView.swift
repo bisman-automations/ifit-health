@@ -73,15 +73,12 @@ struct LiveView: View {
             }
             Grid(horizontalSpacing: 24, verticalSpacing: 16) {
                 GridRow {
-                    metric("Speed", Measurement(value: live.speedKph, unit: UnitSpeed.kilometersPerHour)
-                        .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(1)))))
-                    metric("Distance", Measurement(value: live.distanceKm, unit: UnitLength.kilometers)
-                        .formatted(.measurement(width: .abbreviated, usage: .road, numberFormatStyle: .number.precision(.fractionLength(2)))))
+                    metric("Speed", Units.speed(live.speedKph))
+                    metric("Distance", Units.distance(live.distanceKm))
                 }
                 GridRow {
                     metric("Incline", live.inclinePercent.map { "\($0.formatted(.number.precision(.fractionLength(1)))) %" } ?? "–")
-                    metric("Climb", Measurement(value: live.elevationGainM, unit: UnitLength.meters)
-                        .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(0)))))
+                    metric("Climb", Units.climb(live.elevationGainM))
                 }
                 GridRow {
                     metric("Heart rate", live.heartRate.map { "\(Int($0)) bpm" } ?? "–")

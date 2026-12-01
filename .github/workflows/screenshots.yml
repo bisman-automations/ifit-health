@@ -35,26 +35,30 @@ jobs:
 
       - name: Create simulators
         run: |
-          # Newest available runtime for platform $1, and the newest device
-          # type it supports whose name matches $2.
+          # Newest available runtime for platform $1, and the device type it
+          # supports whose name matches $2 with the highest model number.
+          # (The runtime lists device types in no useful order.)
           pick() {
             xcrun simctl list runtimes -j | python3 -c '
           import json, re, sys
           rs = [r for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and r["platform"] == sys.argv[1]]
+          def model(t):
+              n = re.findall(r"\d+", t["name"])
+              return int(n[0]) if n else 0
           for r in reversed(rs):
               ts = [t for t in r.get("supportedDeviceTypes", []) if re.search(sys.argv[2], t["name"])]
               if ts:
-                  print(ts[-1]["identifier"], r["identifier"])
+                  print(max(ts, key=model)["identifier"], r["identifier"])
                   break
           else:
               sys.exit("no " + sys.argv[1] + " device matching " + sys.argv[2])
           ' "$1" "$2"
           }
-          read -r type rt <<< "$(pick iOS 'iPhone .*Pro Max')"
+          read -r type rt <<< "$(pick iOS '^iPhone [0-9]+ Pro$')"
           echo "iPhone: $type on $rt"
           phone=$(xcrun simctl create shot-phone "$type" "$rt")
           watch=""
-          if read -r type rt <<< "$(pick watchOS 'Apple Watch Ultra')"; then
+          if read -r type rt <<< "$(pick watchOS '^Apple Watch Ultra')"; then
             echo "Watch: $type on $rt"
             watch=$(xcrun simctl create shot-watch "$type" "$rt") || watch=""
           fi
@@ -94,6 +98,9 @@ jobs:
           xcrun simctl launch "$WATCH" com.bismanautomations.treadmillhealthlink.watchkitapp -demoMode YES
           sleep 10
           xcrun simctl io "$WATCH" screenshot shots/watch-1-workout.png
+
+      - name: Screenshot sizes
+        run: sips -g pixelWidth -g pixelHeight shots/*.png
 
       - uses: actions/upload-artifact@v4
         with:

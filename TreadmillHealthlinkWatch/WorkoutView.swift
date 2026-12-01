@@ -37,10 +37,8 @@ struct WorkoutView: View {
                             .foregroundStyle(.yellow)
                     }
                 }
-                Text(Measurement(value: workout.distanceKm, unit: UnitLength.kilometers)
-                    .formatted(.measurement(width: .abbreviated, usage: .road, numberFormatStyle: .number.precision(.fractionLength(2)))))
-                Text(Measurement(value: workout.speedKph, unit: UnitSpeed.kilometersPerHour)
-                    .formatted(.measurement(width: .abbreviated, usage: .asProvided, numberFormatStyle: .number.precision(.fractionLength(1)))))
+                Text(Units.distance(workout.distanceKm))
+                Text(Units.speed(workout.speedKph))
                 Text(workout.heartRate.map { "\(Int($0)) bpm" } ?? "– bpm")
                     .foregroundStyle(.red)
                 Text(workout.activeEnergyKcal.map { "\(Int($0)) kcal" } ?? "– kcal")

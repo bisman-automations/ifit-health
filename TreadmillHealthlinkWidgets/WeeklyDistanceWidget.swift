@@ -37,18 +37,18 @@ struct WeeklyDistanceView: View {
             VStack(alignment: .leading) {
                 Label("Treadmill", systemImage: "figure.run.treadmill")
                     .font(.headline)
-                Text(formattedDistance(entry.summary.distanceKm, digits: 1))
+                Text(Units.distance(entry.summary.distanceKm, digits: 1))
                 Text("this week").foregroundStyle(.secondary)
             }
         case .accessoryInline:
-            Label("\(formattedDistance(entry.summary.distanceKm, digits: 1)) this week", systemImage: "figure.run.treadmill")
+            Label("\(Units.distance(entry.summary.distanceKm, digits: 1)) this week", systemImage: "figure.run.treadmill")
         default:
             VStack(alignment: .leading, spacing: 4) {
                 Label("This week", systemImage: "figure.run.treadmill")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                 Spacer(minLength: 0)
-                Text(formattedDistance(entry.summary.distanceKm, digits: 1))
+                Text(Units.distance(entry.summary.distanceKm, digits: 1))
                     .font(.title2.bold())
                     .minimumScaleFactor(0.6)
                     .lineLimit(1)
