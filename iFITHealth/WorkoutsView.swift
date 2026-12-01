@@ -35,7 +35,7 @@ struct WorkoutsView: View {
                 }
             }
             .navigationTitle("Workouts")
-            .refreshable { try? await importer.importNew() }
+            .refreshable { _ = try? await importer.importNew() }
         }
     }
 
@@ -69,6 +69,12 @@ struct WorkoutsView: View {
             }
             .font(.subheadline)
             .foregroundStyle(.secondary)
+            if !treadmill.isEmpty {
+                Text(treadmill)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
         }
+        .accessibilityElement(children: .combine)
     }
 }

@@ -58,7 +58,8 @@ struct HomeAssistantClient {
     let token: String
 
     @MainActor
-    static func fromSettings(_ settings: AppSettings = .shared) throws -> HomeAssistantClient {
+    static func fromSettings(_ settings: AppSettings? = nil) throws -> HomeAssistantClient {
+        let settings = settings ?? AppSettings.shared
         guard settings.isHomeAssistantConfigured,
               let url = URL(string: settings.baseURL.trimmingCharacters(in: .whitespaces))
         else { throw HomeAssistantError.notConfigured }
