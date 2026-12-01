@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Import: saves workouts recorded by the iFIT Treadmill Home Assistant integration (1.0.0 or newer) to Apple Health, with distance, speed, elevation gain and estimated calories. From the Workouts tab, in the background, or with the Import Treadmill Workouts shortcut.
+- Sync: saves every workout recorded by the iFIT Treadmill Home Assistant integration (1.0.0 or newer) that isn't in Apple Health yet, oldest first, with distance, speed, elevation gain and estimated calories. Runs when the app opens, from the Workouts tab, in the background, and with the Import Treadmill Workouts shortcut.
 - Live workouts that follow the treadmill's speed and incline, from Home Assistant or straight from QZ Companion's Wi-Fi broadcasts, recorded on the Apple Watch for heart rate and calories when one is paired.
 - Workouts covered by a live workout are not imported again.
 

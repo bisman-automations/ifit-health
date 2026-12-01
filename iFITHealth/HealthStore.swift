@@ -40,6 +40,24 @@ final class HealthStore {
         return !found.isEmpty
     }
 
+    /// Home Assistant session IDs of every imported workout still in Health.
+    ///
+    /// Needs read access to workouts. Without it the result is empty, and a
+    /// re-save is still harmless: each import carries a sync identifier, so
+    /// Health keeps one copy.
+    func importedSessionIDs() async throws -> Set<String> {
+        let predicate = HKQuery.predicateForObjects(
+            withMetadataKey: HealthTypes.appMetadataKey,
+            allowedValues: ["imported"]
+        )
+        let descriptor = HKSampleQueryDescriptor(
+            predicates: [.workout(predicate)],
+            sortDescriptors: []
+        )
+        let workouts = try await descriptor.result(for: store)
+        return Set(workouts.compactMap { $0.metadata?[HKMetadataKeyExternalUUID] as? String })
+    }
+
     /// Save a workout Home Assistant recorded.
     func saveImported(_ session: HASession, treadmillName: String) async throws {
         let kind = WorkoutKind.guess(averageSpeedKph: session.avgSpeedKph)

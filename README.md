@@ -71,11 +71,17 @@ goes) and regenerate. Until then, use Home Assistant as the live data source.
 
 ### Import
 
-**Workouts → Import from Home Assistant** saves every workout the
-integration recorded that isn't in Apple Health yet. iOS also runs the
-import in the background now and then. To make it predictable, add a
-Shortcuts automation (for example every evening) that runs **Import
-Treadmill Workouts**.
+Every time you open the app (and from **Workouts → Sync with Apple
+Health**), it compares all the workouts the integration has recorded with
+what is in Apple Health, and saves the missing ones, oldest first. That
+includes workouts from before you installed the app, and any you deleted
+from Health. iOS also runs the sync in the background now and then; to make
+it predictable, add a Shortcuts automation (for example every evening) that
+runs **Import Treadmill Workouts**.
+
+The integration keeps the last 100 workouts, so that is how far back the
+first sync can reach. A workout that a live workout already covers is not
+imported again.
 
 Workout type is a walk below 6.5 km/h on average and a run above.
 Calories are estimated from speed, incline and your weight in Health (the

@@ -39,11 +39,6 @@ final class AppSettings: ObservableObject {
         didSet { defaults.set(lastImport, forKey: "lastImport") }
     }
 
-    /// Home Assistant session ids already handled (saved, or skipped because
-    /// a live workout covers them).
-    private(set) var handledSessionIDs: Set<String> {
-        didSet { defaults.set(Array(handledSessionIDs), forKey: "handledSessionIDs") }
-    }
 
     private init() {
         baseURL = defaults.string(forKey: "baseURL") ?? ""
@@ -52,15 +47,12 @@ final class AppSettings: ObservableObject {
         liveKind = WorkoutKind(rawValue: defaults.string(forKey: "liveKind") ?? "") ?? .walk
         useWatch = defaults.object(forKey: "useWatch") as? Bool ?? true
         lastImport = defaults.object(forKey: "lastImport") as? Date
-        handledSessionIDs = Set(defaults.stringArray(forKey: "handledSessionIDs") ?? [])
+        // No longer used: Apple Health itself says what has been synced.
+        defaults.removeObject(forKey: "handledSessionIDs")
     }
 
     var isHomeAssistantConfigured: Bool {
         URL(string: baseURL)?.host != nil && !token.isEmpty
-    }
-
-    func markHandled(_ id: String) {
-        handledSessionIDs.insert(id)
     }
 
     func markImported(at date: Date) {

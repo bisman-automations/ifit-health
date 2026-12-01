@@ -13,9 +13,12 @@ struct WorkoutsView: View {
                         Task { try? await importer.importNew() }
                     } label: {
                         if importer.isImporting {
-                            ProgressView()
+                            HStack(spacing: 8) {
+                                ProgressView()
+                                Text(importer.progress ?? "Syncing…").foregroundStyle(.secondary)
+                            }
                         } else {
-                            Label("Import from Home Assistant", systemImage: "square.and.arrow.down")
+                            Label("Sync with Apple Health", systemImage: "arrow.triangle.2.circlepath")
                         }
                     }
                     .disabled(!settings.isHomeAssistantConfigured || importer.isImporting)
@@ -39,13 +42,13 @@ struct WorkoutsView: View {
     @ViewBuilder
     private var footer: some View {
         if !settings.isHomeAssistantConfigured {
-            Text("Add your Home Assistant in Settings to import workouts recorded without the app.")
+            Text("Add your Home Assistant in Settings to sync workouts recorded without the app.")
         } else if let message = importer.lastMessage {
             Text(message)
         } else if let last = settings.lastImport {
-            Text("Last import \(last.formatted(.relative(presentation: .named))).")
+            Text("Last synced \(last.formatted(.relative(presentation: .named))).")
         } else {
-            Text("Workouts are also imported in the background now and then, and by the Import Treadmill Workouts shortcut.")
+            Text("Every workout Home Assistant recorded that isn't in Apple Health yet is saved when you open the app, in the background now and then, and by the Import Treadmill Workouts shortcut.")
         }
     }
 
@@ -58,7 +61,7 @@ struct WorkoutsView: View {
                     .formatted(.measurement(width: .abbreviated, usage: .road, numberFormatStyle: .number.precision(.fractionLength(2)))))
                 Text("·")
                 Text(Duration.seconds(session.durationS).formatted(.time(pattern: .hourMinuteSecond)))
-                if settings.handledSessionIDs.contains(session.id) {
+                if importer.inHealth.contains(session.id) {
                     Spacer()
                     Image(systemName: "heart.fill").foregroundStyle(.pink)
                         .accessibilityLabel("In Apple Health")

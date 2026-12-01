@@ -17,8 +17,14 @@ struct IFitHealthApp: App {
                 .environmentObject(LiveWorkoutController.shared)
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background {
+            switch phase {
+            case .background:
                 Importer.scheduleBackgroundImport()
+            case .active where AppSettings.shared.isHomeAssistantConfigured:
+                // Catch up every time the app is opened.
+                Task { try? await Importer.shared.importNew() }
+            default:
+                break
             }
         }
         .backgroundTask(.appRefresh(Importer.backgroundTaskID)) {
