@@ -32,7 +32,7 @@ or incline, and never starts or stops the belt.
   integration 2.0.0 or newer in Home Assistant, with TreadLink Console on
   the treadmill (see the [integration's setup](https://github.com/bisman-automations/ha-ifit#setup)),
   and a long-lived access token.
-- Xcode 16 or newer and [XcodeGen](https://github.com/yonaskolb/XcodeGen) to build.
+- Xcode 27 or newer (App Store Connect requires it for uploads from April 2027) and [XcodeGen](https://github.com/yonaskolb/XcodeGen) to build.
 
 ## Building
 

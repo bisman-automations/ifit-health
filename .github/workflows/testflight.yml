@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   upload:
-    runs-on: macos-15
+    runs-on: xcode-27
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}

@@ -5,6 +5,12 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.3] - 2026-12-01
+
+### Changed
+
+- Built with Xcode 27 and the iOS 27 SDK, which App Store Connect requires for uploads from April 2027.
+
 ## [0.1.2] - 2026-12-01
 
 ### Fixed
@@ -30,6 +36,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Live workouts that follow the treadmill's speed and incline through Home Assistant, in whichever unit its Speed sensor uses, recorded on the Apple Watch for heart rate and calories when one is paired.
 - Workouts covered by a live workout are not imported again.
 
+[0.1.3]: https://github.com/bisman-automations/ifit-health/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/bisman-automations/ifit-health/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/bisman-automations/ifit-health/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/bisman-automations/ifit-health/releases/tag/v0.1.0
